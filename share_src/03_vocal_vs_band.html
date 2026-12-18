@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#05070f}
+:root{
+  --txt:#f2f5ff; --dim:#9aa8cc; --faint:#6f7da4;
+  --font:"SF Pro Display","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --num:"SF Pro Display","DIN Alternate","Avenir Next","Helvetica Neue",sans-serif;
+}
+.poster{
+  position:relative;width:1200px;height:1500px;overflow:hidden;color:var(--txt);
+  font-family:var(--font);-webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;padding:44px 56px 36px;
+  background:
+    radial-gradient(820px 560px at 4% -6%,rgba(255,122,162,.22),transparent 62%),
+    radial-gradient(860px 640px at 98% 4%,rgba(92,130,255,.24),transparent 64%),
+    radial-gradient(900px 620px at 46% 108%,rgba(150,105,255,.20),transparent 62%),
+    linear-gradient(158deg,#0c1228 0%,#070a18 52%,#0a0d20 100%);
+}
+.bg-grid{position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.07) 1.1px,transparent 1.2px);
+  background-size:30px 30px;
+  -webkit-mask-image:radial-gradient(120% 90% at 50% 34%,#000 20%,transparent 78%);
+  mask-image:radial-gradient(120% 90% at 50% 34%,#000 20%,transparent 78%);
+}
+.bg-noise{position:absolute;inset:0;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+.bg-ring{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.055);pointer-events:none}
+header{position:relative;z-index:2;flex:0 0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.kicker{display:flex;align-items:center;gap:10px;font-size:15px;letter-spacing:.24em;color:#a9b7e0;font-weight:700;font-family:var(--num)}
+.kicker i{display:inline-block;width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#ff8fb1,#8f7dff);box-shadow:0 0 12px rgba(255,143,177,.8)}
+.pill{font-size:14px;letter-spacing:.08em;color:#cdd7f4;padding:8px 16px;border-radius:999px;
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.11);font-weight:600;white-space:nowrap}
+h1{font-size:74px;line-height:1.06;font-weight:900;letter-spacing:-.015em;white-space:nowrap;display:flex;align-items:baseline}
+.grad{background:linear-gradient(94deg,var(--a) 0%,var(--b) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 26px rgba(0,0,0,.25))}
+.vs{font-family:var(--num);font-style:italic;font-size:34px;font-weight:900;letter-spacing:.04em;margin:0 24px;
+  background:linear-gradient(180deg,#ffffff,#a9b9e6);-webkit-background-clip:text;background-clip:text;color:transparent;
+  transform:translateY(-10px);opacity:.95}
+.sub{margin-top:14px;font-size:19px;color:#aab6d8;letter-spacing:.03em;display:flex;align-items:center;gap:10px}
+.sub b{color:#e7ecff;font-weight:700}
+.sub i{width:5px;height:5px;border-radius:50%;background:#59689a;display:inline-block}
+main{position:relative;z-index:2;flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:24px;min-height:0}
+.panel{position:relative;display:flex;flex-direction:column;min-height:0;border-radius:26px;padding:20px 20px 18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.062),rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow:0 18px 50px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.08);
+  overflow:hidden;
+}
+.panel::before{content:"";position:absolute;top:-90px;right:-70px;width:300px;height:260px;border-radius:50%;
+  background:radial-gradient(closest-side,var(--glow),transparent);pointer-events:none}
+.phead{position:relative;display:flex;align-items:center;gap:14px;padding:0 2px 16px;border-bottom:1px solid rgba(255,255,255,.075);margin-bottom:12px}
+.picon{flex:0 0 auto;width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;
+  background:linear-gradient(140deg,var(--acc),var(--acc2));
+  box-shadow:0 8px 22px var(--shadow), inset 0 1px 0 rgba(255,255,255,.35)}
+.picon svg{width:27px;height:27px}
+.ptxt{min-width:0}
+.ptitle{font-size:30px;font-weight:900;letter-spacing:.02em;line-height:1.15;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.psub{margin-top:6px;font-size:13.5px;color:var(--dim);letter-spacing:.03em;line-height:1.35}
+.rows{position:relative;flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-height:0}
+.row{display:flex;align-items:center;gap:12px;padding:9px 12px 9px 10px;border-radius:15px;
+  background:rgba(255,255,255,.032);border:1px solid rgba(255,255,255,.055);flex:0 0 auto}
+.row.top1{background:linear-gradient(90deg,var(--t1) 0%,rgba(255,255,255,.045) 72%);border-color:var(--t1b)}
+.row.top2{background:linear-gradient(90deg,var(--t2) 0%,rgba(255,255,255,.035) 62%);border-color:rgba(255,255,255,.12)}
+.row.top3{background:linear-gradient(90deg,var(--t3) 0%,rgba(255,255,255,.03) 56%);border-color:rgba(255,255,255,.10)}
+.rank{flex:0 0 auto;width:32px;height:32px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--num);font-size:16.5px;font-weight:800;font-variant-numeric:tabular-nums;color:#a9b6da;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.07)}
+.top1 .rank{background:linear-gradient(140deg,#ffe08a,#ffab3d);color:#2b1600;border-color:transparent;box-shadow:0 6px 16px rgba(255,171,61,.35)}
+.top2 .rank{background:linear-gradient(140deg,#eef3ff,#a9b9dd);color:#17203a;border-color:transparent;box-shadow:0 6px 16px rgba(190,205,240,.22)}
+.top3 .rank{background:linear-gradient(140deg,#ffc094,#e57a42);color:#2b1300;border-color:transparent;box-shadow:0 6px 16px rgba(229,122,66,.3)}
+.rank.bandrank{background:var(--c1);color:var(--c);border-color:var(--c2)}
+.rbody{flex:1 1 auto;min-width:0}
+.line1{display:flex;align-items:center;gap:8px;min-width:0}
+.nm{font-size:22px;font-weight:800;letter-spacing:.015em;line-height:1.25;white-space:nowrap}
+.alias{font-family:var(--num);font-size:11px;font-weight:800;letter-spacing:.08em;color:#93a2cb;background:rgba(255,255,255,.07);
+  padding:2px 6px;border-radius:6px;transform:translateY(-1px)}
+.bpill{display:inline-flex;align-items:center;gap:5px;font-family:var(--num);font-size:10.5px;font-weight:700;letter-spacing:.05em;
+  padding:2.5px 7px 2.5px 5px;border-radius:999px;background:rgba(255,255,255,.06);color:#d5def7;border:1px solid rgba(255,255,255,.08);white-space:nowrap}
+.bpill i{width:6px;height:6px;border-radius:50%;background:var(--bc);box-shadow:0 0 8px var(--bc)}
+.line1 .sp{flex:1}
+.val{font-family:var(--num);font-size:27px;font-weight:800;letter-spacing:.01em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--vc)}
+.val small{font-size:12px;font-weight:700;color:var(--dim);margin-left:3px;letter-spacing:.03em}
+.barwrap{margin-top:8px;height:10px;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+.bar{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--bf1),var(--bf2));box-shadow:0 0 14px var(--bgl)}
+.noteline{margin-top:7px;font-size:11.5px;color:#8e9cc2;letter-spacing:.03em;line-height:1.35;white-space:nowrap;font-variant-numeric:tabular-nums}
+.noteline b{color:#c3cdea;font-weight:700}
+/* dot matrix */
+.dots{margin-top:8px;display:flex;gap:6px;align-items:center}
+.dot{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.09)}
+.dot.on{background:var(--dc);border-color:transparent;box-shadow:0 0 10px var(--dc)}
+.dotlegend{margin-top:6px;display:flex;gap:12px;flex-wrap:wrap;font-size:10.5px;color:var(--faint);letter-spacing:.02em}
+/* band tile */
+.btile{flex:0 0 auto;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--num);font-weight:900;font-size:13px;letter-spacing:.02em;color:var(--c);
+  background:var(--c1);border:1px solid var(--c2);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.bname{font-size:22px;font-weight:800;letter-spacing:.015em;white-space:nowrap;line-height:1.25;display:flex;align-items:center;gap:8px}
+footer{position:relative;z-index:2;flex:0 0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.075)}
+.fnote{font-size:12px;line-height:1.68;color:#7e8cb4;letter-spacing:.025em;max-width:990px}
+.fnote b{color:#a8b6dc;font-weight:700}
+.fnote span{color:#5f6d95;margin:0 7px}
+.fpage{font-family:var(--num);font-size:14px;font-weight:800;letter-spacing:.14em;color:#cbd6f6;padding:8px 15px;border-radius:11px;
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.045);white-space:nowrap}
+.fpage b{color:#fff;font-size:17px}
+</style></head>
+<body><div class="poster" style="--a:#ff86ae;--b:#ffb35c">
+  <div class="bg-grid"></div><div class="bg-ring" style="width:620px;height:620px;top:-320px;left:-210px"></div>
+  <div class="bg-ring" style="width:900px;height:900px;top:-420px;right:-380px"></div>
+  <div class="bg-noise"></div>
+  <header>
+    <div class="top">
+      <div class="kicker"><i></i>BANGBANG DREAM! · 生日祝福语音关系图 · 数据盘点</div>
+      <div class="pill">8 支乐队 · 40 位角色 · 461 条祝福语音</div>
+    </div>
+    <h1><span class="grad" style="--a:#ff86ae;--b:#ffb35c">主唱社交力</span><span class="vs">VS</span><span class="grad" style="--a:#4fd2ff;--b:#8f8bff">乐队平均社交力</span></h1>
+    <div class="sub"><b>社交力 = 跨团好友数</b><i></i>在生日祝福关系里，本团以外、去重之后的好友人数（收到的 + 送出的合并去重）</div>
+  </header>
+  <main style="--a:#ff86ae;--b:#ffb35c"><section class="panel" style="--acc:#ff8fb1;--acc2:#ff9a6b;--glow:rgba(255,143,177,.20);--shadow:rgba(255,154,107,0.38)">
+  <div class="phead">
+    <div class="picon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4M8 21h8"/></svg></div>
+    <div class="ptxt"><div class="ptitle">主唱社交力排行</div><div class="psub">8 支乐队主唱 · 按跨团好友数（去重人数）排序</div></div>
+  </div>
+  <div class="rows"><div class="row top1" style="--t1:rgba(255,143,177,.15);--t1b:rgba(255,143,177,.36);--t2:rgba(255,143,177,.07);--t3:rgba(255,143,177,.05);--vc:#ffe0ea;--bf1:rgba(255,143,177,0.75);--bf2:#ff8fb1;--bgl:rgba(255,143,177,0.38)">
+  <div class="rank">1</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">户山香澄</span><span class="bpill" style="--bc:#ff8fb1"><i></i>PPP</span><span class="sp"></span><div class="val">13<small>人</small></div></div>
+    <div class="barwrap"><div class="bar" style="width:100.0%"></div></div>
+    <div class="noteline">跨 <b>5</b> 支外团<span style="color:#4f5d85;margin:0 5px">·</span>互动 <b>29</b> 次（收 15 / 送 14）<span style="color:#4f5d85;margin:0 5px">·</span>双向 <b>12</b> 对</div>
+  </div>
+</div><div class="row top2" style="--t1:rgba(255,143,177,.15);--t1b:rgba(255,143,177,.36);--t2:rgba(255,143,177,.07);--t3:rgba(255,143,177,.05);--vc:#ffe0ea;--bf1:rgba(79,195,247,0.75);--bf2:#4fc3f7;--bgl:rgba(79,195,247,0.38)">
+  <div class="rank">2</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">仓田真白</span><span class="bpill" style="--bc:#4fc3f7"><i></i>Morfonica</span><span class="sp"></span><div class="val">10<small>人</small></div></div>
+    <div class="barwrap"><div class="bar" style="width:76.9%"></div></div>
+    <div class="noteline">跨 <b>6</b> 支外团<span style="color:#4f5d85;margin:0 5px">·</span>互动 <b>22</b> 次（收 8 / 送 14）<span style="color:#4f5d85;margin:0 5px">·</span>双向 <b>8</b> 对</div>
+  </div>
+</div><div class="row top3" style="--t1:rgba(255,143,177,.15);--t1b:rgba(255,143,177,.36);--t2:rgba(255,143,177,.07);--t3:rgba(255,143,177,.05);--vc:#ffe0ea;--bf1:rgba(176,124,255,0.75);--bf2:#b07cff;--bgl:rgba(176,124,255,0.38)">
+  <div class="rank">3</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">和奏瑞依</span><span class="alias">LAYER</span><span class="bpill" style="--bc:#b07cff"><i></i>RAS</span><span class="sp"></span><div class="val">9<small>人</small></div></div>
+    <div class="barwrap"><div class="bar" style="width:69.2%"></div></div>
+    <div class="noteline">跨 <b>5</b> 支外团<span style="color:#4f5d85;margin:0 5px">·</span>互动 <b>21</b> 次（收 9 / 送 12）<span style="color:#4f5d85;margin:0 5px">·</span>双向 <b>8</b> 对</div>
+  </div>
+</div><div class="row" style="--t1:rgba(255,143,177,.15);--t1b:rgba(255,143,177,.36);--t2:rgba(255,143,177,.07);--t3:rgba(255,143,177,.05);--vc:#ffe0ea;--bf1:rgba(106,141,255,0.75);--bf2:#6a8dff;--bgl:rgba(106,141,255,0.38)">
+  <div class="rank">4</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">凑友希那</span><span class="bpill" style="--bc:#6a8dff"><i></i>Roselia</span><span class="sp"></span><div class="val">8<small>人</small></div></div>
+    <div class="barwrap"><div class="bar" style="width:61.5%"></div></div>
+    <div class="noteline">跨 <b>5</b> 支外团<span style="color:#4f5d85;margin:0 5px">·</span>互动 <b>21</b> 次（收 12 / 送 9）<span style="color:#4f5d85;margin:0 5px">·</span>双向 <b>9</b> 对</div>
+  </div>
+</div><div class="row" style="--t1:rgba(255,143,177,.15);--t1b:rgba(255,143,177,.36);--t2:rgba(255,143,177,.07);--t3:rgba(255,143,177,.05);--vc:#ffe0ea;--bf1:rgba(255,122,89,0.75);--bf2:#ff7a59;--bgl:rgba(255,122,89,0.38)">
+  <div class="rank">5</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">美竹兰</span><span class="bpill" style="--bc:#ff7a59"><i></i>Afterglow</span><span class="sp"></span><div class="val">7<small>人</small></div></div>
+    <div class="barwrap"><div class="bar" style="width:53.8%"></div></div>
+    <div class="noteline">跨 <b>5</b> 支外团<span style="color:#4f5d85;margin:0 5px">·</span>互动 <b>20</b> 次（收 10 / 送 10）<span style="color:#4f5d85;margin:0 5px">·</span>双向 <b>9</b> 对</div>
+  </div>
+</div><div class="row" style="--t1:rgba(255,143,177,.15);--t1b:rgba(255,143,177,.36);--t2:rgba(255,143,177,.07);--t3:rgba(255,143,177,.05);--vc:#ffe0ea;--bf1:rgba(88,224,194,0.75);--bf2:#58e0c2;--bgl:rgba(88,224,194,0.38)">
+  <div class="rank">6</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">丸山彩</span><span class="bpill" style="--bc:#58e0c2"><i></i>PasPale</span><span class="sp"></span><div class="val">7<small>人</small></div></div>
+    <div class="barwrap"><div class="bar" style="width:53.8%"></div></div>
+    <div class="noteline">跨 <b>5</b> 支外团<span style="color:#4f5d85;margin:0 5px">·</span>互动 <b>17</b> 次（收 9 / 送 8）<span style="color:#4f5d85;margin:0 5px">·</span>双向 <b>6</b> 对</div>
+  </div>
+</div><div class="row" style="--t1:rgba(255,143,177,.15);--t1b:rgba(255,143,177,.36);--t2:rgba(255,143,177,.07);--t3:rgba(255,143,177,.05);--vc:#ffe0ea;--bf1:rgba(255,207,92,0.75);--bf2:#ffcf5c;--bgl:rgba(255,207,92,0.38)">
+  <div class="rank">7</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">弦卷心</span><span class="bpill" style="--bc:#ffcf5c"><i></i>HHW</span><span class="sp"></span><div class="val">6<small>人</small></div></div>
+    <div class="barwrap"><div class="bar" style="width:46.2%"></div></div>
+    <div class="noteline">跨 <b>5</b> 支外团<span style="color:#4f5d85;margin:0 5px">·</span>互动 <b>19</b> 次（收 10 / 送 9）<span style="color:#4f5d85;margin:0 5px">·</span>双向 <b>9</b> 对</div>
+  </div>
+</div><div class="row" style="--t1:rgba(255,143,177,.15);--t1b:rgba(255,143,177,.36);--t2:rgba(255,143,177,.07);--t3:rgba(255,143,177,.05);--vc:#ffe0ea;--bf1:rgba(163,230,53,0.75);--bf2:#a3e635;--bgl:rgba(163,230,53,0.38)">
+  <div class="rank">8</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">高松灯</span><span class="bpill" style="--bc:#a3e635"><i></i>MyGO</span><span class="sp"></span><div class="val">3<small>人</small></div></div>
+    <div class="barwrap"><div class="bar" style="width:23.1%"></div></div>
+    <div class="noteline">跨 <b>3</b> 支外团<span style="color:#4f5d85;margin:0 5px">·</span>互动 <b>12</b> 次（收 7 / 送 5）<span style="color:#4f5d85;margin:0 5px">·</span>双向 <b>5</b> 对</div>
+  </div>
+</div></div>
+  
+</section><section class="panel" style="--acc:#4fc3ff;--acc2:#8b86ff;--glow:rgba(79,195,255,.20);--shadow:rgba(139,134,255,0.38)">
+  <div class="phead">
+    <div class="picon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16.5 14.2a5.4 5.4 0 0 1 5 4.8"/></svg></div>
+    <div class="ptxt"><div class="ptitle">乐队平均社交力排行</div><div class="psub">全队 5 人跨团好友数的平均值 · 满值 13</div></div>
+  </div>
+  <div class="rows"><div class="row top1" style="--t1:rgba(255,143,177,0.16);--t1b:rgba(255,143,177,0.4);--t2:rgba(255,143,177,0.07);--t3:rgba(255,143,177,0.045);--vc:#f2f5ff;--bf1:rgba(255,143,177,0.62);--bf2:#ff8fb1;--bgl:rgba(255,143,177,0.36)">
+  <div class="rank bandrank" style="--c:#ff8fb1;--c1:rgba(255,143,177,0.18);--c2:rgba(255,143,177,0.45)">1</div>
+  <div class="rbody">
+    <div class="line1"><span class="btile" style="--c:#ff8fb1;--c1:rgba(255,143,177,0.16);--c2:rgba(255,143,177,0.45);width:34px;height:24px;border-radius:7px;font-size:10px">PPP</span><span class="bname">Poppin&#x27;Party</span><span class="sp"></span><div class="val">10.0<small>人</small></div></div>
+    <div class="barwrap"><div class="bar" style="width:76.9%"></div></div>
+    <div class="noteline">队内最高 <b>户山香澄</b> 13 人<span style="color:#4f5d85;margin:0 5px">·</span>全队合计 <b>50</b> 位跨团好友</div>
+  </div>
+</div><div class="row top2" style="--t1:rgba(255,122,89,0.16);--t1b:rgba(255,122,89,0.4);--t2:rgba(255,122,89,0.07);--t3:rgba(255,122,89,0.045);--vc:#f2f5ff;--bf1:rgba(255,122,89,0.62);--bf2:#ff7a59;--bgl:rgba(255,122,89,0.36)">
+  <div class="rank bandrank" style="--c:#ff7a59;--c1:rgba(255,122,89,0.18);--c2:rgba(255,122,89,0.45)">2</div>
+  <div class="rbody">
+    <div class="line1"><span class="btile" style="--c:#ff7a59;--c1:rgba(255,122,89,0.16);--c2:rgba(255,122,89,0.45);width:34px;height:24px;border-radius:7px;font-size:10px">AG</span><span class="bname">Afterglow</span><span class="sp"></span><div class="val">8.4<small>人</small></div></div>
+    <div class="barwrap"><div class="bar" style="width:64.6%"></div></div>
+    <div class="noteline">队内最高 <b>上原绯玛丽</b> 10 人<span style="color:#4f5d85;margin:0 5px">·</span>全队合计 <b>42</b> 位跨团好友</div>
+  </div>
+</div><div class="row top3" style="--t1:rgba(106,141,255,0.16);--t1b:rgba(106,141,255,0.4);--t2:rgba(106,141,255,0.07);--t3:rgba(106,141,255,0.045);--vc:#f2f5ff;--bf1:rgba(106,141,255,0.62);--bf2:#6a8dff;--bgl:rgba(106,141,255,0.36)">
+  <div class="rank bandrank" style="--c:#6a8dff;--c1:rgba(106,141,255,0.18);--c2:rgba(106,141,255,0.45)">3</div>
+  <div class="rbody">
+    <div class="line1"><span class="btile" style="--c:#6a8dff;--c1:rgba(106,141,255,0.16);--c2:rgba(106,141,255,0.45);width:34px;height:24px;border-radius:7px;font-size:10px">RSL</span><span class="bname">Roselia</span><span class="sp"></span><div class="val">8.2<small>人</small></div></div>
+    <div class="barwrap"><div class="bar" style="width:63.1%"></div></div>
+    <div class="noteline">队内最高 <b>宇田川亚子</b> 10 人<span style="color:#4f5d85;margin:0 5px">·</span>全队合计 <b>41</b> 位跨团好友</div>
+  </div>
+</div><div class="row" style="--t1:rgba(176,124,255,0.16);--t1b:rgba(176,124,255,0.4);--t2:rgba(176,124,255,0.07);--t3:rgba(176,124,255,0.045);--vc:#f2f5ff;--bf1:rgba(176,124,255,0.62);--bf2:#b07cff;--bgl:rgba(176,124,255,0.36)">
+  <div class="rank bandrank" style="--c:#b07cff;--c1:rgba(176,124,255,0.18);--c2:rgba(176,124,255,0.45)">4</div>
+  <div class="rbody">
+    <div class="line1"><span class="btile" style="--c:#b07cff;--c1:rgba(176,124,255,0.16);--c2:rgba(176,124,255,0.45);width:34px;height:24px;border-radius:7px;font-size:10px">RAS</span><span class="bname">RAISE A SUILEN</span><span class="sp"></span><div class="val">7.8<small>人</small></div></div>
+    <div class="barwrap"><div class="bar" style="width:60.0%"></div></div>
+    <div class="noteline">队内最高 <b>鳰原令王那</b> 9 人<span style="color:#4f5d85;margin:0 5px">·</span>全队合计 <b>39</b> 位跨团好友</div>
+  </div>
+</div><div class="row" style="--t1:rgba(79,195,247,0.16);--t1b:rgba(79,195,247,0.4);--t2:rgba(79,195,247,0.07);--t3:rgba(79,195,247,0.045);--vc:#f2f5ff;--bf1:rgba(79,195,247,0.62);--bf2:#4fc3f7;--bgl:rgba(79,195,247,0.36)">
+  <div class="rank bandrank" style="--c:#4fc3f7;--c1:rgba(79,195,247,0.18);--c2:rgba(79,195,247,0.45)">5</div>
+  <div class="rbody">
+    <div class="line1"><span class="btile" style="--c:#4fc3f7;--c1:rgba(79,195,247,0.16);--c2:rgba(79,195,247,0.45);width:34px;height:24px;border-radius:7px;font-size:10px">MFC</span><span class="bname">Morfonica</span><span class="sp"></span><div class="val">7.6<small>人</small></div></div>
+    <div class="barwrap"><div class="bar" style="width:58.5%"></div></div>
+    <div class="noteline">队内最高 <b>桐谷透子</b> 10 人<span style="color:#4f5d85;margin:0 5px">·</span>全队合计 <b>38</b> 位跨团好友</div>
+  </div>
+</div><div class="row" style="--t1:rgba(88,224,194,0.16);--t1b:rgba(88,224,194,0.4);--t2:rgba(88,224,194,0.07);--t3:rgba(88,224,194,0.045);--vc:#f2f5ff;--bf1:rgba(88,224,194,0.62);--bf2:#58e0c2;--bgl:rgba(88,224,194,0.36)">
+  <div class="rank bandrank" style="--c:#58e0c2;--c1:rgba(88,224,194,0.18);--c2:rgba(88,224,194,0.45)">6</div>
+  <div class="rbody">
+    <div class="line1"><span class="btile" style="--c:#58e0c2;--c1:rgba(88,224,194,0.16);--c2:rgba(88,224,194,0.45);width:34px;height:24px;border-radius:7px;font-size:10px">PSP</span><span class="bname">Pastel*Palettes</span><span class="sp"></span><div class="val">7.4<small>人</small></div></div>
+    <div class="barwrap"><div class="bar" style="width:56.9%"></div></div>
+    <div class="noteline">队内最高 <b>若宫伊芙</b> 9 人<span style="color:#4f5d85;margin:0 5px">·</span>全队合计 <b>37</b> 位跨团好友</div>
+  </div>
+</div><div class="row" style="--t1:rgba(255,207,92,0.16);--t1b:rgba(255,207,92,0.4);--t2:rgba(255,207,92,0.07);--t3:rgba(255,207,92,0.045);--vc:#f2f5ff;--bf1:rgba(255,207,92,0.62);--bf2:#ffcf5c;--bgl:rgba(255,207,92,0.36)">
+  <div class="rank bandrank" style="--c:#ffcf5c;--c1:rgba(255,207,92,0.18);--c2:rgba(255,207,92,0.45)">7</div>
+  <div class="rbody">
+    <div class="line1"><span class="btile" style="--c:#ffcf5c;--c1:rgba(255,207,92,0.16);--c2:rgba(255,207,92,0.45);width:34px;height:24px;border-radius:7px;font-size:10px">HHW</span><span class="bname">Hello, Happy World!</span><span class="sp"></span><div class="val">7.0<small>人</small></div></div>
+    <div class="barwrap"><div class="bar" style="width:53.8%"></div></div>
+    <div class="noteline">队内最高 <b>松原花音</b> 9 人<span style="color:#4f5d85;margin:0 5px">·</span>全队合计 <b>35</b> 位跨团好友</div>
+  </div>
+</div><div class="row" style="--t1:rgba(163,230,53,0.16);--t1b:rgba(163,230,53,0.4);--t2:rgba(163,230,53,0.07);--t3:rgba(163,230,53,0.045);--vc:#f2f5ff;--bf1:rgba(163,230,53,0.62);--bf2:#a3e635;--bgl:rgba(163,230,53,0.36)">
+  <div class="rank bandrank" style="--c:#a3e635;--c1:rgba(163,230,53,0.18);--c2:rgba(163,230,53,0.45)">8</div>
+  <div class="rbody">
+    <div class="line1"><span class="btile" style="--c:#a3e635;--c1:rgba(163,230,53,0.16);--c2:rgba(163,230,53,0.45);width:34px;height:24px;border-radius:7px;font-size:10px">MyGO</span><span class="bname">MyGO!!!!!</span><span class="sp"></span><div class="val">4.8<small>人</small></div></div>
+    <div class="barwrap"><div class="bar" style="width:36.9%"></div></div>
+    <div class="noteline">队内最高 <b>椎名立希</b> 7 人<span style="color:#4f5d85;margin:0 5px">·</span>全队合计 <b>24</b> 位跨团好友</div>
+  </div>
+</div></div>
+  
+</section></main>
+  <footer><div class="fnote"><b>主唱口径</b>：户山香澄（PPP）、美竹兰（Afterglow）、凑友希那（Roselia）、弦卷心（HHW）、丸山彩（PasPale）、仓田真白（Morfonica）、和奏瑞依（RAS）、高松灯（MyGO）。<br><b>排序</b>：主唱榜同分依次比互动总次数（收 + 送）、覆盖外团数、双向对数；乐队均值 = 队内 5 人跨团好友数之和 ÷ 5。数据来自 39 期生日祝福视频、461 条语音。</div><div class="fpage"><b>03</b> / 04</div></footer>
+</div></body></html>

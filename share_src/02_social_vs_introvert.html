@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#05070f}
+:root{
+  --txt:#f2f5ff; --dim:#9aa8cc; --faint:#6f7da4;
+  --font:"SF Pro Display","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --num:"SF Pro Display","DIN Alternate","Avenir Next","Helvetica Neue",sans-serif;
+}
+.poster{
+  position:relative;width:1200px;height:1500px;overflow:hidden;color:var(--txt);
+  font-family:var(--font);-webkit-font-smoothing:antialiased;
+  display:flex;flex-direction:column;padding:44px 56px 36px;
+  background:
+    radial-gradient(820px 560px at 4% -6%,rgba(255,122,162,.22),transparent 62%),
+    radial-gradient(860px 640px at 98% 4%,rgba(92,130,255,.24),transparent 64%),
+    radial-gradient(900px 620px at 46% 108%,rgba(150,105,255,.20),transparent 62%),
+    linear-gradient(158deg,#0c1228 0%,#070a18 52%,#0a0d20 100%);
+}
+.bg-grid{position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.07) 1.1px,transparent 1.2px);
+  background-size:30px 30px;
+  -webkit-mask-image:radial-gradient(120% 90% at 50% 34%,#000 20%,transparent 78%);
+  mask-image:radial-gradient(120% 90% at 50% 34%,#000 20%,transparent 78%);
+}
+.bg-noise{position:absolute;inset:0;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+.bg-ring{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.055);pointer-events:none}
+header{position:relative;z-index:2;flex:0 0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.kicker{display:flex;align-items:center;gap:10px;font-size:15px;letter-spacing:.24em;color:#a9b7e0;font-weight:700;font-family:var(--num)}
+.kicker i{display:inline-block;width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#ff8fb1,#8f7dff);box-shadow:0 0 12px rgba(255,143,177,.8)}
+.pill{font-size:14px;letter-spacing:.08em;color:#cdd7f4;padding:8px 16px;border-radius:999px;
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.11);font-weight:600;white-space:nowrap}
+h1{font-size:88px;line-height:1.06;font-weight:900;letter-spacing:-.015em;white-space:nowrap;display:flex;align-items:baseline}
+.grad{background:linear-gradient(94deg,var(--a) 0%,var(--b) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 26px rgba(0,0,0,.25))}
+.vs{font-family:var(--num);font-style:italic;font-size:34px;font-weight:900;letter-spacing:.04em;margin:0 24px;
+  background:linear-gradient(180deg,#ffffff,#a9b9e6);-webkit-background-clip:text;background-clip:text;color:transparent;
+  transform:translateY(-10px);opacity:.95}
+.sub{margin-top:14px;font-size:19px;color:#aab6d8;letter-spacing:.03em;display:flex;align-items:center;gap:10px}
+.sub b{color:#e7ecff;font-weight:700}
+.sub i{width:5px;height:5px;border-radius:50%;background:#59689a;display:inline-block}
+main{position:relative;z-index:2;flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:24px;min-height:0}
+.panel{position:relative;display:flex;flex-direction:column;min-height:0;border-radius:26px;padding:20px 20px 18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.062),rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow:0 18px 50px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.08);
+  overflow:hidden;
+}
+.panel::before{content:"";position:absolute;top:-90px;right:-70px;width:300px;height:260px;border-radius:50%;
+  background:radial-gradient(closest-side,var(--glow),transparent);pointer-events:none}
+.phead{position:relative;display:flex;align-items:center;gap:14px;padding:0 2px 16px;border-bottom:1px solid rgba(255,255,255,.075);margin-bottom:12px}
+.picon{flex:0 0 auto;width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;
+  background:linear-gradient(140deg,var(--acc),var(--acc2));
+  box-shadow:0 8px 22px var(--shadow), inset 0 1px 0 rgba(255,255,255,.35)}
+.picon svg{width:27px;height:27px}
+.ptxt{min-width:0}
+.ptitle{font-size:30px;font-weight:900;letter-spacing:.02em;line-height:1.15;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.psub{margin-top:6px;font-size:13.5px;color:var(--dim);letter-spacing:.03em;line-height:1.35}
+.rows{position:relative;flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-height:0}
+.row{display:flex;align-items:center;gap:12px;padding:9px 12px 9px 10px;border-radius:15px;
+  background:rgba(255,255,255,.032);border:1px solid rgba(255,255,255,.055);flex:0 0 auto}
+.row.top1{background:linear-gradient(90deg,var(--t1) 0%,rgba(255,255,255,.045) 72%);border-color:var(--t1b)}
+.row.top2{background:linear-gradient(90deg,var(--t2) 0%,rgba(255,255,255,.035) 62%);border-color:rgba(255,255,255,.12)}
+.row.top3{background:linear-gradient(90deg,var(--t3) 0%,rgba(255,255,255,.03) 56%);border-color:rgba(255,255,255,.10)}
+.rank{flex:0 0 auto;width:32px;height:32px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--num);font-size:16.5px;font-weight:800;font-variant-numeric:tabular-nums;color:#a9b6da;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.07)}
+.top1 .rank{background:linear-gradient(140deg,#ffe08a,#ffab3d);color:#2b1600;border-color:transparent;box-shadow:0 6px 16px rgba(255,171,61,.35)}
+.top2 .rank{background:linear-gradient(140deg,#eef3ff,#a9b9dd);color:#17203a;border-color:transparent;box-shadow:0 6px 16px rgba(190,205,240,.22)}
+.top3 .rank{background:linear-gradient(140deg,#ffc094,#e57a42);color:#2b1300;border-color:transparent;box-shadow:0 6px 16px rgba(229,122,66,.3)}
+.rank.bandrank{background:var(--c1);color:var(--c);border-color:var(--c2)}
+.rbody{flex:1 1 auto;min-width:0}
+.line1{display:flex;align-items:center;gap:8px;min-width:0}
+.nm{font-size:22px;font-weight:800;letter-spacing:.015em;line-height:1.25;white-space:nowrap}
+.alias{font-family:var(--num);font-size:11px;font-weight:800;letter-spacing:.08em;color:#93a2cb;background:rgba(255,255,255,.07);
+  padding:2px 6px;border-radius:6px;transform:translateY(-1px)}
+.bpill{display:inline-flex;align-items:center;gap:5px;font-family:var(--num);font-size:10.5px;font-weight:700;letter-spacing:.05em;
+  padding:2.5px 7px 2.5px 5px;border-radius:999px;background:rgba(255,255,255,.06);color:#d5def7;border:1px solid rgba(255,255,255,.08);white-space:nowrap}
+.bpill i{width:6px;height:6px;border-radius:50%;background:var(--bc);box-shadow:0 0 8px var(--bc)}
+.line1 .sp{flex:1}
+.val{font-family:var(--num);font-size:27px;font-weight:800;letter-spacing:.01em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--vc)}
+.val small{font-size:12px;font-weight:700;color:var(--dim);margin-left:3px;letter-spacing:.03em}
+.barwrap{margin-top:8px;height:10px;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+.bar{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--bf1),var(--bf2));box-shadow:0 0 14px var(--bgl)}
+.noteline{margin-top:7px;font-size:11.5px;color:#8e9cc2;letter-spacing:.03em;line-height:1.35;white-space:nowrap;font-variant-numeric:tabular-nums}
+.noteline b{color:#c3cdea;font-weight:700}
+/* dot matrix */
+.dots{margin-top:8px;display:flex;gap:6px;align-items:center}
+.dot{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.09)}
+.dot.on{background:var(--dc);border-color:transparent;box-shadow:0 0 10px var(--dc)}
+.dotlegend{margin-top:6px;display:flex;gap:12px;flex-wrap:wrap;font-size:10.5px;color:var(--faint);letter-spacing:.02em}
+/* band tile */
+.btile{flex:0 0 auto;width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--num);font-weight:900;font-size:13px;letter-spacing:.02em;color:var(--c);
+  background:var(--c1);border:1px solid var(--c2);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.bname{font-size:22px;font-weight:800;letter-spacing:.015em;white-space:nowrap;line-height:1.25;display:flex;align-items:center;gap:8px}
+footer{position:relative;z-index:2;flex:0 0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.075)}
+.fnote{font-size:12px;line-height:1.68;color:#7e8cb4;letter-spacing:.025em;max-width:990px}
+.fnote b{color:#a8b6dc;font-weight:700}
+.fnote span{color:#5f6d95;margin:0 7px}
+.fpage{font-family:var(--num);font-size:14px;font-weight:800;letter-spacing:.14em;color:#cbd6f6;padding:8px 15px;border-radius:11px;
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.045);white-space:nowrap}
+.fpage b{color:#fff;font-size:17px}
+</style></head>
+<body><div class="poster" style="--a:#5cf0cf;--b:#4fc3f7">
+  <div class="bg-grid"></div><div class="bg-ring" style="width:620px;height:620px;top:-320px;left:-210px"></div>
+  <div class="bg-ring" style="width:900px;height:900px;top:-420px;right:-380px"></div>
+  <div class="bg-noise"></div>
+  <header>
+    <div class="top">
+      <div class="kicker"><i></i>BANGBANG DREAM! · 生日祝福语音关系图 · 数据盘点</div>
+      <div class="pill">8 支乐队 · 40 位角色 · 461 条祝福语音</div>
+    </div>
+    <h1><span class="grad" style="--a:#5cf0cf;--b:#4fc3f7">社交榜</span><span class="vs">VS</span><span class="grad" style="--a:#a8b4ff;--b:#c08bff">内向榜</span></h1>
+    <div class="sub"><b>祝福关系伸进了多少支乐队？</b><i></i>8 个圆点 = 8 支乐队，点亮代表与该乐队有人互送 / 收过祝福（含本团）</div>
+  </header>
+  <main style="--a:#5cf0cf;--b:#4fc3f7"><section class="panel" style="--acc:#58e0c2;--acc2:#3fb8ff;--glow:rgba(88,224,194,.20);--shadow:rgba(63,184,255,0.38)">
+  <div class="phead">
+    <div class="picon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></div>
+    <div class="ptxt"><div class="ptitle">社交榜</div><div class="psub">祝福关系触达的乐队最多 · 12 人同为 7 支 · 按互动总数排序</div></div>
+  </div>
+  <div class="rows"><div class="row top1" style="--t1:rgba(88,224,194,.17);--t1b:rgba(88,224,194,.4);--t2:rgba(88,224,194,.08);--t3:rgba(88,224,194,.05);--vc:#c9fff3">
+  <div class="rank">1</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">上原绯玛丽</span><span class="bpill" style="--bc:#ff7a59"><i></i>Afterglow</span><span class="sp"></span><div class="val">7<small>/ 8 支</small></div></div>
+    <div class="dots"><span class="dot on" style="--dc:#ff8fb1"></span><span class="dot on" style="--dc:#ff7a59"></span><span class="dot on" style="--dc:#6a8dff"></span><span class="dot on" style="--dc:#ffcf5c"></span><span class="dot on" style="--dc:#58e0c2"></span><span class="dot on" style="--dc:#4fc3f7"></span><span class="dot" style="--dc:#b07cff"></span><span class="dot on" style="--dc:#a3e635"></span></div>
+  </div>
+</div><div class="row top2" style="--t1:rgba(88,224,194,.17);--t1b:rgba(88,224,194,.4);--t2:rgba(88,224,194,.08);--t3:rgba(88,224,194,.05);--vc:#c9fff3">
+  <div class="rank">2</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">宇田川亚子</span><span class="bpill" style="--bc:#6a8dff"><i></i>Roselia</span><span class="sp"></span><div class="val">7<small>/ 8 支</small></div></div>
+    <div class="dots"><span class="dot on" style="--dc:#ff8fb1"></span><span class="dot on" style="--dc:#ff7a59"></span><span class="dot on" style="--dc:#6a8dff"></span><span class="dot on" style="--dc:#ffcf5c"></span><span class="dot" style="--dc:#58e0c2"></span><span class="dot on" style="--dc:#4fc3f7"></span><span class="dot on" style="--dc:#b07cff"></span><span class="dot on" style="--dc:#a3e635"></span></div>
+  </div>
+</div><div class="row top3" style="--t1:rgba(88,224,194,.17);--t1b:rgba(88,224,194,.4);--t2:rgba(88,224,194,.08);--t3:rgba(88,224,194,.05);--vc:#c9fff3">
+  <div class="rank">3</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">桐谷透子</span><span class="bpill" style="--bc:#4fc3f7"><i></i>Morfonica</span><span class="sp"></span><div class="val">7<small>/ 8 支</small></div></div>
+    <div class="dots"><span class="dot on" style="--dc:#ff8fb1"></span><span class="dot on" style="--dc:#ff7a59"></span><span class="dot on" style="--dc:#6a8dff"></span><span class="dot on" style="--dc:#ffcf5c"></span><span class="dot" style="--dc:#58e0c2"></span><span class="dot on" style="--dc:#4fc3f7"></span><span class="dot on" style="--dc:#b07cff"></span><span class="dot on" style="--dc:#a3e635"></span></div>
+  </div>
+</div><div class="row" style="--t1:rgba(88,224,194,.17);--t1b:rgba(88,224,194,.4);--t2:rgba(88,224,194,.08);--t3:rgba(88,224,194,.05);--vc:#c9fff3">
+  <div class="rank">4</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">羽泽鸫</span><span class="bpill" style="--bc:#ff7a59"><i></i>Afterglow</span><span class="sp"></span><div class="val">7<small>/ 8 支</small></div></div>
+    <div class="dots"><span class="dot" style="--dc:#ff8fb1"></span><span class="dot on" style="--dc:#ff7a59"></span><span class="dot on" style="--dc:#6a8dff"></span><span class="dot on" style="--dc:#ffcf5c"></span><span class="dot on" style="--dc:#58e0c2"></span><span class="dot on" style="--dc:#4fc3f7"></span><span class="dot on" style="--dc:#b07cff"></span><span class="dot on" style="--dc:#a3e635"></span></div>
+  </div>
+</div><div class="row" style="--t1:rgba(88,224,194,.17);--t1b:rgba(88,224,194,.4);--t2:rgba(88,224,194,.08);--t3:rgba(88,224,194,.05);--vc:#c9fff3">
+  <div class="rank">5</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">白鹭千圣</span><span class="bpill" style="--bc:#58e0c2"><i></i>PasPale</span><span class="sp"></span><div class="val">7<small>/ 8 支</small></div></div>
+    <div class="dots"><span class="dot on" style="--dc:#ff8fb1"></span><span class="dot on" style="--dc:#ff7a59"></span><span class="dot" style="--dc:#6a8dff"></span><span class="dot on" style="--dc:#ffcf5c"></span><span class="dot on" style="--dc:#58e0c2"></span><span class="dot on" style="--dc:#4fc3f7"></span><span class="dot on" style="--dc:#b07cff"></span><span class="dot on" style="--dc:#a3e635"></span></div>
+  </div>
+</div><div class="row" style="--t1:rgba(88,224,194,.17);--t1b:rgba(88,224,194,.4);--t2:rgba(88,224,194,.08);--t3:rgba(88,224,194,.05);--vc:#c9fff3">
+  <div class="rank">6</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">广町七深</span><span class="bpill" style="--bc:#4fc3f7"><i></i>Morfonica</span><span class="sp"></span><div class="val">7<small>/ 8 支</small></div></div>
+    <div class="dots"><span class="dot on" style="--dc:#ff8fb1"></span><span class="dot on" style="--dc:#ff7a59"></span><span class="dot on" style="--dc:#6a8dff"></span><span class="dot on" style="--dc:#ffcf5c"></span><span class="dot on" style="--dc:#58e0c2"></span><span class="dot on" style="--dc:#4fc3f7"></span><span class="dot on" style="--dc:#b07cff"></span><span class="dot" style="--dc:#a3e635"></span></div>
+  </div>
+</div><div class="row" style="--t1:rgba(88,224,194,.17);--t1b:rgba(88,224,194,.4);--t2:rgba(88,224,194,.08);--t3:rgba(88,224,194,.05);--vc:#c9fff3">
+  <div class="rank">7</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">山吹沙绫</span><span class="bpill" style="--bc:#ff8fb1"><i></i>PPP</span><span class="sp"></span><div class="val">7<small>/ 8 支</small></div></div>
+    <div class="dots"><span class="dot on" style="--dc:#ff8fb1"></span><span class="dot on" style="--dc:#ff7a59"></span><span class="dot on" style="--dc:#6a8dff"></span><span class="dot on" style="--dc:#ffcf5c"></span><span class="dot on" style="--dc:#58e0c2"></span><span class="dot" style="--dc:#4fc3f7"></span><span class="dot on" style="--dc:#b07cff"></span><span class="dot on" style="--dc:#a3e635"></span></div>
+  </div>
+</div><div class="row" style="--t1:rgba(88,224,194,.17);--t1b:rgba(88,224,194,.4);--t2:rgba(88,224,194,.08);--t3:rgba(88,224,194,.05);--vc:#c9fff3">
+  <div class="rank">8</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">松原花音</span><span class="bpill" style="--bc:#ffcf5c"><i></i>HHW</span><span class="sp"></span><div class="val">7<small>/ 8 支</small></div></div>
+    <div class="dots"><span class="dot on" style="--dc:#ff8fb1"></span><span class="dot on" style="--dc:#ff7a59"></span><span class="dot on" style="--dc:#6a8dff"></span><span class="dot on" style="--dc:#ffcf5c"></span><span class="dot on" style="--dc:#58e0c2"></span><span class="dot on" style="--dc:#4fc3f7"></span><span class="dot" style="--dc:#b07cff"></span><span class="dot on" style="--dc:#a3e635"></span></div>
+  </div>
+</div><div class="row" style="--t1:rgba(88,224,194,.17);--t1b:rgba(88,224,194,.4);--t2:rgba(88,224,194,.08);--t3:rgba(88,224,194,.05);--vc:#c9fff3">
+  <div class="rank">9</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">仓田真白</span><span class="bpill" style="--bc:#4fc3f7"><i></i>Morfonica</span><span class="sp"></span><div class="val">7<small>/ 8 支</small></div></div>
+    <div class="dots"><span class="dot on" style="--dc:#ff8fb1"></span><span class="dot on" style="--dc:#ff7a59"></span><span class="dot on" style="--dc:#6a8dff"></span><span class="dot on" style="--dc:#ffcf5c"></span><span class="dot" style="--dc:#58e0c2"></span><span class="dot on" style="--dc:#4fc3f7"></span><span class="dot on" style="--dc:#b07cff"></span><span class="dot on" style="--dc:#a3e635"></span></div>
+  </div>
+</div><div class="row" style="--t1:rgba(88,224,194,.17);--t1b:rgba(88,224,194,.4);--t2:rgba(88,224,194,.08);--t3:rgba(88,224,194,.05);--vc:#c9fff3">
+  <div class="rank">10</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">冰川日菜</span><span class="bpill" style="--bc:#58e0c2"><i></i>PasPale</span><span class="sp"></span><div class="val">7<small>/ 8 支</small></div></div>
+    <div class="dots"><span class="dot" style="--dc:#ff8fb1"></span><span class="dot on" style="--dc:#ff7a59"></span><span class="dot on" style="--dc:#6a8dff"></span><span class="dot on" style="--dc:#ffcf5c"></span><span class="dot on" style="--dc:#58e0c2"></span><span class="dot on" style="--dc:#4fc3f7"></span><span class="dot on" style="--dc:#b07cff"></span><span class="dot on" style="--dc:#a3e635"></span></div>
+  </div>
+</div><div class="row" style="--t1:rgba(88,224,194,.17);--t1b:rgba(88,224,194,.4);--t2:rgba(88,224,194,.08);--t3:rgba(88,224,194,.05);--vc:#c9fff3">
+  <div class="rank">11</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">今井莉莎</span><span class="bpill" style="--bc:#6a8dff"><i></i>Roselia</span><span class="sp"></span><div class="val">7<small>/ 8 支</small></div></div>
+    <div class="dots"><span class="dot on" style="--dc:#ff8fb1"></span><span class="dot on" style="--dc:#ff7a59"></span><span class="dot on" style="--dc:#6a8dff"></span><span class="dot" style="--dc:#ffcf5c"></span><span class="dot on" style="--dc:#58e0c2"></span><span class="dot on" style="--dc:#4fc3f7"></span><span class="dot on" style="--dc:#b07cff"></span><span class="dot on" style="--dc:#a3e635"></span></div>
+  </div>
+</div><div class="row" style="--t1:rgba(88,224,194,.17);--t1b:rgba(88,224,194,.4);--t2:rgba(88,224,194,.08);--t3:rgba(88,224,194,.05);--vc:#c9fff3">
+  <div class="rank">12</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">朝日六花</span><span class="alias">LOCK</span><span class="bpill" style="--bc:#b07cff"><i></i>RAS</span><span class="sp"></span><div class="val">7<small>/ 8 支</small></div></div>
+    <div class="dots"><span class="dot on" style="--dc:#ff8fb1"></span><span class="dot on" style="--dc:#ff7a59"></span><span class="dot on" style="--dc:#6a8dff"></span><span class="dot" style="--dc:#ffcf5c"></span><span class="dot on" style="--dc:#58e0c2"></span><span class="dot on" style="--dc:#4fc3f7"></span><span class="dot on" style="--dc:#b07cff"></span><span class="dot on" style="--dc:#a3e635"></span></div>
+  </div>
+</div></div>
+  
+</section><section class="panel" style="--acc:#9aa6ff;--acc2:#b07cff;--glow:rgba(150,140,255,.20);--shadow:rgba(176,124,255,0.38)">
+  <div class="phead">
+    <div class="picon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/></svg></div>
+    <div class="ptxt"><div class="ptitle">内向榜</div><div class="psub">祝福关系触达的乐队最少 · 同分按互动总数升序</div></div>
+  </div>
+  <div class="rows"><div class="row top1" style="--t1:rgba(140,150,255,.18);--t1b:rgba(140,150,255,.4);--t2:rgba(140,150,255,.08);--t3:rgba(140,150,255,.05);--vc:#d9dcff">
+  <div class="rank">1</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">要乐奈</span><span class="bpill" style="--bc:#a3e635"><i></i>MyGO</span><span class="sp"></span><div class="val">3<small>/ 8 支</small></div></div>
+    <div class="dots"><span class="dot on" style="--dc:#ff8fb1"></span><span class="dot" style="--dc:#ff7a59"></span><span class="dot on" style="--dc:#6a8dff"></span><span class="dot" style="--dc:#ffcf5c"></span><span class="dot" style="--dc:#58e0c2"></span><span class="dot" style="--dc:#4fc3f7"></span><span class="dot" style="--dc:#b07cff"></span><span class="dot on" style="--dc:#a3e635"></span></div>
+  </div>
+</div><div class="row top2" style="--t1:rgba(140,150,255,.18);--t1b:rgba(140,150,255,.4);--t2:rgba(140,150,255,.08);--t3:rgba(140,150,255,.05);--vc:#d9dcff">
+  <div class="rank">2</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">椎名立希</span><span class="bpill" style="--bc:#a3e635"><i></i>MyGO</span><span class="sp"></span><div class="val">3<small>/ 8 支</small></div></div>
+    <div class="dots"><span class="dot on" style="--dc:#ff8fb1"></span><span class="dot on" style="--dc:#ff7a59"></span><span class="dot" style="--dc:#6a8dff"></span><span class="dot" style="--dc:#ffcf5c"></span><span class="dot" style="--dc:#58e0c2"></span><span class="dot" style="--dc:#4fc3f7"></span><span class="dot" style="--dc:#b07cff"></span><span class="dot on" style="--dc:#a3e635"></span></div>
+  </div>
+</div><div class="row top3" style="--t1:rgba(140,150,255,.18);--t1b:rgba(140,150,255,.4);--t2:rgba(140,150,255,.08);--t3:rgba(140,150,255,.05);--vc:#d9dcff">
+  <div class="rank">3</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">高松灯</span><span class="bpill" style="--bc:#a3e635"><i></i>MyGO</span><span class="sp"></span><div class="val">4<small>/ 8 支</small></div></div>
+    <div class="dots"><span class="dot on" style="--dc:#ff8fb1"></span><span class="dot on" style="--dc:#ff7a59"></span><span class="dot" style="--dc:#6a8dff"></span><span class="dot" style="--dc:#ffcf5c"></span><span class="dot on" style="--dc:#58e0c2"></span><span class="dot" style="--dc:#4fc3f7"></span><span class="dot" style="--dc:#b07cff"></span><span class="dot on" style="--dc:#a3e635"></span></div>
+  </div>
+</div><div class="row" style="--t1:rgba(140,150,255,.18);--t1b:rgba(140,150,255,.4);--t2:rgba(140,150,255,.08);--t3:rgba(140,150,255,.05);--vc:#d9dcff">
+  <div class="rank">4</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">八潮瑠唯</span><span class="bpill" style="--bc:#4fc3f7"><i></i>Morfonica</span><span class="sp"></span><div class="val">4<small>/ 8 支</small></div></div>
+    <div class="dots"><span class="dot" style="--dc:#ff8fb1"></span><span class="dot" style="--dc:#ff7a59"></span><span class="dot on" style="--dc:#6a8dff"></span><span class="dot on" style="--dc:#ffcf5c"></span><span class="dot" style="--dc:#58e0c2"></span><span class="dot on" style="--dc:#4fc3f7"></span><span class="dot on" style="--dc:#b07cff"></span><span class="dot" style="--dc:#a3e635"></span></div>
+  </div>
+</div><div class="row" style="--t1:rgba(140,150,255,.18);--t1b:rgba(140,150,255,.4);--t2:rgba(140,150,255,.08);--t3:rgba(140,150,255,.05);--vc:#d9dcff">
+  <div class="rank">5</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">千早爱音</span><span class="bpill" style="--bc:#a3e635"><i></i>MyGO</span><span class="sp"></span><div class="val">4<small>/ 8 支</small></div></div>
+    <div class="dots"><span class="dot on" style="--dc:#ff8fb1"></span><span class="dot" style="--dc:#ff7a59"></span><span class="dot" style="--dc:#6a8dff"></span><span class="dot on" style="--dc:#ffcf5c"></span><span class="dot on" style="--dc:#58e0c2"></span><span class="dot" style="--dc:#4fc3f7"></span><span class="dot" style="--dc:#b07cff"></span><span class="dot on" style="--dc:#a3e635"></span></div>
+  </div>
+</div><div class="row" style="--t1:rgba(140,150,255,.18);--t1b:rgba(140,150,255,.4);--t2:rgba(140,150,255,.08);--t3:rgba(140,150,255,.05);--vc:#d9dcff">
+  <div class="rank">6</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">珠手知由</span><span class="alias">CHU²</span><span class="bpill" style="--bc:#b07cff"><i></i>RAS</span><span class="sp"></span><div class="val">4<small>/ 8 支</small></div></div>
+    <div class="dots"><span class="dot on" style="--dc:#ff8fb1"></span><span class="dot" style="--dc:#ff7a59"></span><span class="dot on" style="--dc:#6a8dff"></span><span class="dot" style="--dc:#ffcf5c"></span><span class="dot" style="--dc:#58e0c2"></span><span class="dot on" style="--dc:#4fc3f7"></span><span class="dot on" style="--dc:#b07cff"></span><span class="dot" style="--dc:#a3e635"></span></div>
+  </div>
+</div><div class="row" style="--t1:rgba(140,150,255,.18);--t1b:rgba(140,150,255,.4);--t2:rgba(140,150,255,.08);--t3:rgba(140,150,255,.05);--vc:#d9dcff">
+  <div class="rank">7</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">长崎素世</span><span class="bpill" style="--bc:#a3e635"><i></i>MyGO</span><span class="sp"></span><div class="val">5<small>/ 8 支</small></div></div>
+    <div class="dots"><span class="dot on" style="--dc:#ff8fb1"></span><span class="dot" style="--dc:#ff7a59"></span><span class="dot on" style="--dc:#6a8dff"></span><span class="dot" style="--dc:#ffcf5c"></span><span class="dot" style="--dc:#58e0c2"></span><span class="dot on" style="--dc:#4fc3f7"></span><span class="dot on" style="--dc:#b07cff"></span><span class="dot on" style="--dc:#a3e635"></span></div>
+  </div>
+</div><div class="row" style="--t1:rgba(140,150,255,.18);--t1b:rgba(140,150,255,.4);--t2:rgba(140,150,255,.08);--t3:rgba(140,150,255,.05);--vc:#d9dcff">
+  <div class="rank">8</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">二叶筑紫</span><span class="bpill" style="--bc:#4fc3f7"><i></i>Morfonica</span><span class="sp"></span><div class="val">5<small>/ 8 支</small></div></div>
+    <div class="dots"><span class="dot on" style="--dc:#ff8fb1"></span><span class="dot on" style="--dc:#ff7a59"></span><span class="dot" style="--dc:#6a8dff"></span><span class="dot on" style="--dc:#ffcf5c"></span><span class="dot on" style="--dc:#58e0c2"></span><span class="dot on" style="--dc:#4fc3f7"></span><span class="dot" style="--dc:#b07cff"></span><span class="dot" style="--dc:#a3e635"></span></div>
+  </div>
+</div><div class="row" style="--t1:rgba(140,150,255,.18);--t1b:rgba(140,150,255,.4);--t2:rgba(140,150,255,.08);--t3:rgba(140,150,255,.05);--vc:#d9dcff">
+  <div class="rank">9</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">牛込里美</span><span class="bpill" style="--bc:#ff8fb1"><i></i>PPP</span><span class="sp"></span><div class="val">5<small>/ 8 支</small></div></div>
+    <div class="dots"><span class="dot on" style="--dc:#ff8fb1"></span><span class="dot on" style="--dc:#ff7a59"></span><span class="dot" style="--dc:#6a8dff"></span><span class="dot on" style="--dc:#ffcf5c"></span><span class="dot" style="--dc:#58e0c2"></span><span class="dot on" style="--dc:#4fc3f7"></span><span class="dot on" style="--dc:#b07cff"></span><span class="dot" style="--dc:#a3e635"></span></div>
+  </div>
+</div><div class="row" style="--t1:rgba(140,150,255,.18);--t1b:rgba(140,150,255,.4);--t2:rgba(140,150,255,.08);--t3:rgba(140,150,255,.05);--vc:#d9dcff">
+  <div class="rank">10</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">奥泽美咲</span><span class="alias">米歇尔</span><span class="bpill" style="--bc:#ffcf5c"><i></i>HHW</span><span class="sp"></span><div class="val">5<small>/ 8 支</small></div></div>
+    <div class="dots"><span class="dot on" style="--dc:#ff8fb1"></span><span class="dot on" style="--dc:#ff7a59"></span><span class="dot on" style="--dc:#6a8dff"></span><span class="dot on" style="--dc:#ffcf5c"></span><span class="dot" style="--dc:#58e0c2"></span><span class="dot on" style="--dc:#4fc3f7"></span><span class="dot" style="--dc:#b07cff"></span><span class="dot" style="--dc:#a3e635"></span></div>
+  </div>
+</div><div class="row" style="--t1:rgba(140,150,255,.18);--t1b:rgba(140,150,255,.4);--t2:rgba(140,150,255,.08);--t3:rgba(140,150,255,.05);--vc:#d9dcff">
+  <div class="rank">11</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">大和麻弥</span><span class="bpill" style="--bc:#58e0c2"><i></i>PasPale</span><span class="sp"></span><div class="val">5<small>/ 8 支</small></div></div>
+    <div class="dots"><span class="dot" style="--dc:#ff8fb1"></span><span class="dot on" style="--dc:#ff7a59"></span><span class="dot on" style="--dc:#6a8dff"></span><span class="dot on" style="--dc:#ffcf5c"></span><span class="dot on" style="--dc:#58e0c2"></span><span class="dot" style="--dc:#4fc3f7"></span><span class="dot on" style="--dc:#b07cff"></span><span class="dot" style="--dc:#a3e635"></span></div>
+  </div>
+</div><div class="row" style="--t1:rgba(140,150,255,.18);--t1b:rgba(140,150,255,.4);--t2:rgba(140,150,255,.08);--t3:rgba(140,150,255,.05);--vc:#d9dcff">
+  <div class="rank">12</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">宇田川巴</span><span class="bpill" style="--bc:#ff7a59"><i></i>Afterglow</span><span class="sp"></span><div class="val">5<small>/ 8 支</small></div></div>
+    <div class="dots"><span class="dot on" style="--dc:#ff8fb1"></span><span class="dot on" style="--dc:#ff7a59"></span><span class="dot on" style="--dc:#6a8dff"></span><span class="dot" style="--dc:#ffcf5c"></span><span class="dot" style="--dc:#58e0c2"></span><span class="dot" style="--dc:#4fc3f7"></span><span class="dot on" style="--dc:#b07cff"></span><span class="dot on" style="--dc:#a3e635"></span></div>
+  </div>
+</div><div class="row" style="--t1:rgba(140,150,255,.18);--t1b:rgba(140,150,255,.4);--t2:rgba(140,150,255,.08);--t3:rgba(140,150,255,.05);--vc:#d9dcff">
+  <div class="rank">13</div>
+  <div class="rbody">
+    <div class="line1"><span class="nm">鳰原令王那</span><span class="alias">PAREO</span><span class="bpill" style="--bc:#b07cff"><i></i>RAS</span><span class="sp"></span><div class="val">5<small>/ 8 支</small></div></div>
+    <div class="dots"><span class="dot on" style="--dc:#ff8fb1"></span><span class="dot" style="--dc:#ff7a59"></span><span class="dot on" style="--dc:#6a8dff"></span><span class="dot" style="--dc:#ffcf5c"></span><span class="dot on" style="--dc:#58e0c2"></span><span class="dot on" style="--dc:#4fc3f7"></span><span class="dot on" style="--dc:#b07cff"></span><span class="dot" style="--dc:#a3e635"></span></div>
+  </div>
+</div></div>
+  
+</section></main>
+  <footer><div class="fnote"><b>覆盖乐队</b>：收 + 送祝福对象所属乐队去重后计入（含本团，每人至少亮 3 点、最多亮 7 点，无人覆盖全部 8 支）。<b>排序</b>：覆盖数相同比互动总次数（收 + 送，社交榜降序 / 内向榜升序），再比双向对数、送出数。<br><b>点色</b>：粉 PPP · 橙红 Afterglow · 蓝 Roselia · 黄 HHW · 青绿 PasPale · 天蓝 Morfonica · 紫 RAS · 黄绿 MyGO</div><div class="fpage"><b>02</b> / 04</div></footer>
+</div></body></html>

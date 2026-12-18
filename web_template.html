@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BanG Dream! 角色生日祝福关系云图（40 角色全量生日语音）</title>
+<style>
+:root{
+  --bg:#0b0f1c; --bg2:#111729; --panel:rgba(18,24,44,.78); --line:rgba(160,180,255,.14);
+  --txt:#eef2ff; --dim:#9aa6c8; --faint:#66718f; --accent:#ff8fb1;
+  --radius:18px;
+  --font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:var(--font);-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:
+  radial-gradient(900px 520px at 12% -5%, rgba(255,143,177,.16), transparent 60%),
+  radial-gradient(900px 600px at 92% 8%, rgba(106,141,255,.20), transparent 62%),
+  radial-gradient(800px 520px at 50% 110%, rgba(88,224,194,.10), transparent 60%),
+  linear-gradient(180deg,#0b0f1c 0%,#0d1222 60%,#0a0e1a 100%);
+  background-attachment:fixed;}
+a{color:#a9c1ff;text-decoration:none}
+a:hover{text-decoration:underline;color:#d6e2ff}
+button{font-family:inherit}
+
+.wrap{max-width:1560px;margin:0 auto;padding:26px 26px 60px}
+
+/* ---------- header ---------- */
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:18px}
+.kicker{font-size:11.5px;letter-spacing:.24em;color:#9fb0dc;text-transform:uppercase;margin-bottom:8px;font-weight:600}
+h1{margin:0;font-size:clamp(26px,3vw,40px);line-height:1.1;font-weight:800;letter-spacing:.01em}
+h1 span{background:linear-gradient(92deg,#ff8fb1 0%,#b07cff 45%,#58e0c2 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin-top:10px;color:var(--dim);font-size:13.5px;line-height:1.6;max-width:760px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{min-width:96px;padding:11px 14px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.stat b{display:block;font-size:23px;font-weight:800;letter-spacing:.01em;line-height:1.15;font-variant-numeric:tabular-nums}
+.stat small{display:block;color:var(--dim);font-size:11.5px;margin-top:3px;letter-spacing:.06em}
+
+/* ---------- controls ---------- */
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:16px 0 14px}
+.search{position:relative;flex:0 1 250px}
+.search input{width:100%;height:38px;border-radius:11px;border:1px solid var(--line);background:rgba(12,17,33,.8);color:var(--txt);padding:0 14px 0 36px;font-size:13.5px;outline:none;transition:.2s}
+.search input:focus{border-color:rgba(255,143,177,.6);box-shadow:0 0 0 3px rgba(255,143,177,.12)}
+.search::before{content:"";position:absolute;left:13px;top:11px;width:14px;height:14px;border:1.8px solid #8fa0c8;border-radius:50%;box-shadow:0 0 0 0 transparent}
+.search::after{content:"";position:absolute;left:25px;top:24px;width:7px;height:1.8px;background:#8fa0c8;transform:rotate(45deg);border-radius:2px}
+.suggest{position:absolute;top:42px;left:0;right:0;background:#141b33;border:1px solid var(--line);border-radius:12px;overflow:hidden;z-index:30;display:none;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.suggest div{padding:9px 13px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.suggest div:hover{background:rgba(255,255,255,.07)}
+.dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;display:inline-block}
+.chips{display:flex;gap:7px;flex-wrap:wrap;flex:1 1 auto}
+.chip{height:31px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.035);color:#c9d4f2;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.18s;white-space:nowrap}
+.chip:hover{background:rgba(255,255,255,.08)}
+.chip.on{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.35);font-weight:600}
+.switch{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:#c9d4f2;cursor:pointer;user-select:none;white-space:nowrap}
+.switch input{accent-color:#ff8fb1;width:15px;height:15px}
+#relayout{height:34px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,143,177,.45);background:rgba(255,143,177,.12);color:#ffd7e3;font-size:12.5px;cursor:pointer;font-weight:600;letter-spacing:.04em}
+#relayout:hover{background:rgba(255,143,177,.22)}
+
+/* ---------- main layout ---------- */
+.main{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:16px;align-items:stretch}
+.stage{position:relative;height:min(82vh,880px);min-height:640px;border-radius:var(--radius);border:1px solid var(--line);background:
+  radial-gradient(700px 420px at 50% 42%, rgba(56,74,140,.22), transparent 70%),
+  linear-gradient(180deg,rgba(14,20,38,.86),rgba(9,13,26,.92));
+  overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.04)}
+#graph{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#graph.dragging{cursor:grabbing}
+.hint{position:absolute;left:16px;bottom:12px;font-size:11.5px;color:var(--faint);pointer-events:none;letter-spacing:.02em}
+.legend{position:absolute;left:14px;top:12px;display:flex;flex-direction:column;gap:5px;pointer-events:none;background:rgba(8,12,24,.55);border:1px solid rgba(255,255,255,.06);padding:9px 11px;border-radius:12px;backdrop-filter:blur(6px)}
+.legend .lg{display:flex;align-items:center;gap:7px;font-size:11.5px;color:#c3cdea}
+.legend .lg i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.legend .lg.off{opacity:.35}
+
+/* node & edge */
+.node{cursor:pointer}
+.node circle.core{stroke:rgba(9,13,26,.9);stroke-width:2.2;transition:filter .2s}
+.node circle.halo{fill:none;stroke:rgba(255,255,255,.85);stroke-width:1.6;opacity:0;transition:opacity .2s}
+.node.sel circle.halo,.node.hov circle.halo{opacity:.95}
+.node text{fill:#e9eeff;font-size:14px;font-weight:700;text-anchor:middle;pointer-events:none;letter-spacing:.02em;paint-order:stroke;stroke:rgba(8,11,22,.82);stroke-width:3.5px;stroke-linejoin:round}
+.node text.alias{font-size:10.5px;fill:#b3bfdd;font-weight:600;letter-spacing:.05em;stroke-width:2.6px}
+.node.dim{opacity:.2}
+.node.empty circle.core{fill:#2a3350 !important;stroke:rgba(160,170,200,.5);stroke-dasharray:2 3}
+.node.empty text{fill:#8791ab}
+.edge-base{stroke:rgba(165,185,255,.13);stroke-width:1.15;fill:none}
+.edge-base.bi{stroke:rgba(170,190,255,.34);stroke-width:2.1}
+.edge-base.dim{stroke:rgba(165,185,255,.035) !important}
+.edge-act{fill:none;opacity:0;pointer-events:none;stroke-linecap:round;transition:opacity .16s}
+.edge-act.on{opacity:.95}
+.edge-act.bi{opacity:.82}
+
+/* ---------- panel ---------- */
+.panel{border-radius:var(--radius);border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(14px);display:flex;flex-direction:column;overflow:hidden;height:min(82vh,880px);min-height:640px;box-shadow:0 24px 70px rgba(0,0,0,.3)}
+.panel-scroll{overflow-y:auto;padding:20px 20px 26px;scrollbar-width:thin;scrollbar-color:rgba(160,180,255,.28) transparent}
+.panel-scroll::-webkit-scrollbar{width:8px}
+.panel-scroll::-webkit-scrollbar-thumb{background:rgba(160,180,255,.22);border-radius:8px}
+.ptitle{font-size:12px;letter-spacing:.2em;color:#9fb0dc;font-weight:700;margin:0 0 12px}
+.phead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.pname{font-size:26px;font-weight:800;letter-spacing:.01em;line-height:1.2}
+.palias{font-size:12.5px;color:#ffd7e3;font-weight:700;letter-spacing:.08em;margin-left:6px}
+.pband{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:#c9d4f2;margin-top:7px;padding:4px 10px 4px 8px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+.pclose{flex:0 0 auto;width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#b9c5e6;cursor:pointer;font-size:15px;line-height:1}
+.pclose:hover{background:rgba(255,255,255,.1)}
+.pstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 6px}
+.pstat{padding:9px 6px;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.06);text-align:center}
+.pstat b{display:block;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
+.pstat small{display:block;font-size:10.5px;color:var(--dim);margin-top:2px}
+.pnote{font-size:12px;color:#ffe1a8;background:rgba(255,207,92,.09);border:1px solid rgba(255,207,92,.22);border-radius:10px;padding:8px 11px;margin-top:12px;line-height:1.55}
+.sec{margin-top:22px}
+.sec-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sec-h h3{margin:0;font-size:13.5px;font-weight:700;letter-spacing:.06em;color:#e7ecff}
+.sec-h span{font-size:11.5px;color:var(--faint)}
+.msg{padding:11px 12px 10px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);margin-bottom:8px}
+.msg .who{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:#dfe7ff;margin-bottom:5px}
+.msg .who small{font-weight:500;color:var(--faint);font-size:11px;margin-left:2px}
+.msg .txt{font-size:13.5px;line-height:1.68;color:#f1f4ff}
+.msg .src{margin-top:7px;font-size:11px;color:var(--faint);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.msg .src a{color:#93a9ee;border-bottom:1px dotted rgba(147,169,238,.4)}
+.msg.selfm{background:rgba(255,143,177,.07);border-color:rgba(255,143,177,.2)}
+.msg.selfm .who{color:#ffd0df}
+.empty-note{font-size:12.5px;color:var(--dim);line-height:1.65;padding:12px 13px;border:1px dashed rgba(160,180,255,.25);border-radius:12px;background:rgba(255,255,255,.02)}
+.rank{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
+.rank-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:11px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.05);cursor:pointer;transition:.16s}
+.rank-item:hover{background:rgba(255,255,255,.08);transform:translateX(2px)}
+.rank-item .no{width:18px;text-align:center;font-size:11px;color:var(--faint);font-weight:700;font-variant-numeric:tabular-nums}
+.rank-item .nm{font-size:13px;font-weight:700;flex:1 1 auto}
+.rank-item .nm small{font-weight:500;color:var(--faint);font-size:10.5px;margin-left:5px}
+.rank-item .val{font-size:12px;color:#c9d4f2;font-variant-numeric:tabular-nums}
+.bar{height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;border-radius:4px}
+.lead{font-size:12.5px;color:var(--dim);line-height:1.7;margin:0 0 14px}
+.pillrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:11px;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.06);color:#c3cdea;border:1px solid rgba(255,255,255,.07)}
+
+/* ---------- extra sections ---------- */
+.extra{margin-top:26px;border-radius:var(--radius);border:1px solid var(--line);background:rgba(15,21,40,.72);backdrop-filter:blur(10px);overflow:hidden}
+.tabs{display:flex;gap:4px;padding:10px 12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{padding:10px 16px;border-radius:10px 10px 0 0;background:transparent;border:1px solid transparent;border-bottom:none;color:#9fb0dc;font-size:13px;font-weight:600;cursor:pointer;letter-spacing:.03em}
+.tab.on{background:rgba(255,255,255,.06);border-color:var(--line);color:#fff}
+.tabpane{display:none;padding:22px 24px 28px}
+.tabpane.on{display:block}
+.tabpane h2{margin:0 0 8px;font-size:19px;font-weight:800}
+.tabpane h3{margin:22px 0 8px;font-size:14px;font-weight:700;color:#e7ecff;letter-spacing:.04em}
+.tabpane p,.tabpane li{font-size:13px;line-height:1.75;color:#c6d0ea}
+.tabpane ul{margin:6px 0 0;padding-left:20px}
+.tablewrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:760px}
+th{background:rgba(255,255,255,.055);text-align:left;padding:10px 12px;color:#dbe3fb;font-weight:700;white-space:nowrap;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.04em}
+td{padding:10px 12px;border-bottom:1px solid rgba(160,180,255,.08);vertical-align:top;color:#d5ddf5;line-height:1.6}
+tr:last-child td{border-bottom:none}
+td.mono{font-variant-numeric:tabular-nums;white-space:nowrap;color:#aab7dc}
+.badge{display:inline-block;font-size:10.5px;padding:2px 7px;border-radius:6px;font-weight:700;white-space:nowrap}
+.b-a{background:rgba(88,224,194,.16);color:#8ef0dc;border:1px solid rgba(88,224,194,.35)}
+.b-b{background:rgba(255,207,92,.14);color:#ffd97a;border:1px solid rgba(255,207,92,.32)}
+.b-c{background:rgba(255,122,89,.14);color:#ffa48e;border:1px solid rgba(255,122,89,.32)}
+.tier-desc{font-size:12.5px;color:var(--dim);line-height:1.7;margin:4px 0 10px}
+
+@media (max-width:1120px){
+  .main{grid-template-columns:1fr}
+  .stage{height:70vh;min-height:560px}
+  .panel{height:auto;max-height:none;min-height:0}
+  .panel-scroll{max-height:none}
+}
+@media (max-width:560px){
+  .wrap{padding:16px 12px 40px}
+  .stat{min-width:78px;padding:9px 10px}
+  .stat b{font-size:19px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="kicker">BanG Dream! 国服生日语音 · 40 角色全覆盖 · 数据可视化</div>
+      <h1>角色生日祝福<span>关系云图</span></h1>
+      <div class="sub">节点为《BanG Dream! 少女乐团派对》八支乐队 40 名角色，已覆盖全部 40 位角色的生日祝福语音（39 期：2026 国服 38 期 + 丸山彩 2025 替代 1 期）。两位角色之间只要存在「A 在 B 生日时送上祝福语音」即连一条线；亮色带箭头粗线为双向互祝，灰细线为单向祝福。点击任意角色可查看逐条语音内容与来源视频时间点。</div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <section class="controls">
+    <div class="search">
+      <input id="search" placeholder="搜索角色 / 别名 / 乐队…" autocomplete="off" spellcheck="false">
+      <div class="suggest" id="suggest"></div>
+    </div>
+    <div class="chips" id="bandChips"></div>
+    <label class="switch"><input type="checkbox" id="onlyBi"><span>仅突出双向关系</span></label>
+    <button id="relayout" title="重新进行力导向布局">重新布局</button>
+  </section>
+
+  <main class="main">
+    <section class="stage">
+      <svg id="graph" viewBox="0 0 1240 860" preserveAspectRatio="xMidYMid meet" aria-label="角色生日祝福关系网络图"></svg>
+      <div class="legend" id="legend"></div>
+      <div class="hint">拖拽节点 · 滚轮缩放 · 拖空白处平移 · 点击节点查看祝福明细</div>
+    </section>
+    <aside class="panel"><div class="panel-scroll" id="panel"></div></aside>
+  </main>
+
+  <section class="extra">
+    <div class="tabs" id="tabs">
+      <button class="tab on" data-t="t-missing">缺失与覆盖核对</button>
+      <button class="tab" data-t="t-sources">来源视频（39 期 / 40 位寿星）</button>
+      <button class="tab" data-t="t-method">方法与口径</button>
+      <button class="tab" data-t="t-all">全部祝福明细（461 条）</button>
+    </div>
+    <div class="tabpane on" id="t-missing">__MISSING__</div>
+    <div class="tabpane" id="t-sources">__SOURCES__</div>
+    <div class="tabpane" id="t-method">__METHOD__</div>
+    <div class="tabpane" id="t-all">__ALLROWS__</div>
+  </section>
+</div>
+
+<script id="app-data" type="application/json">__DATA__</script>
+<script>
+(function(){
+"use strict";
+const DATA = JSON.parse(document.getElementById('app-data').textContent);
+const BANDS = DATA.bands, CHARS = DATA.chars, PAIRS = DATA.pairs, STATS = DATA.stats;
+const BAND_COLOR = {
+  "Poppin'Party":"#ff8fb1",
+  "Afterglow":"#ff7a59",
+  "Roselia":"#6a8dff",
+  "Hello, Happy World!":"#ffcf5c",
+  "Pastel*Palettes":"#58e0c2",
+  "Morfonica":"#4fc3f7",
+  "RAISE A SUILEN":"#b07cff",
+  "MyGO!!!!!":"#a3e635"
+};
+const BAND_SHORT = {"Poppin'Party":"PPP","Afterglow":"AG","Roselia":"Roselia","Hello, Happy World!":"HHW","Pastel*Palettes":"PasPale","Morfonica":"Morfonica","RAISE A SUILEN":"RAS","MyGO!!!!!":"MyGO"};
+const COLOR = {}; CHARS.forEach(c=>COLOR[c.id]=BAND_COLOR[c.band]);
+const CMAP = {}; CHARS.forEach(c=>CMAP[c.id]=c);
+
+/* ---------- header stats ---------- */
+const nRows = DATA.rows.length;
+const nGreet = DATA.rows.filter(r=>!r.self).length;
+const nChars = CHARS.length;
+const nWithData = DATA.rows.reduce((s,r)=>{s.add(r.recipient); s.add(r.speaker); return s;}, new Set()).size;
+const nRecip = new Set(DATA.rows.map(r=>r.recipient)).size;
+const nBi = PAIRS.filter(p=>p.bi).length;
+document.getElementById('stats').innerHTML = [
+  [DATA.rows.length, '条祝福语音'],
+  [nChars, '位角色节点'],
+  [PAIRS.length, '组关系连线'],
+  [nBi, '对双向互祝'],
+  [nRecip, '位寿星全覆盖'],
+].map(([b,s])=>`<div class="stat"><b>${b}</b><small>${s}</small></div>`).join('');
+
+/* ---------- svg setup ---------- */
+const svg = document.getElementById('graph');
+const W=1240, H=860;
+function el(tag, attrs){ const e=document.createElementNS('http://www.w3.org/2000/svg', tag); for(const k in attrs) e.setAttribute(k, attrs[k]); return e; }
+svg.innerHTML = `
+<defs>
+  <radialGradient id="bgGlow" cx="50%" cy="45%" r="60%"><stop offset="0%" stop-color="rgba(90,120,220,.20)"/><stop offset="100%" stop-color="rgba(0,0,0,0)"/></radialGradient>
+  ${Object.keys(BAND_COLOR).map((b,i)=>`<marker id="arr-${i}" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto-start-reverse"><path d="M0,0.6 L9.4,5 L0,9.4 L2.2,5 Z" fill="${BAND_COLOR[b]}"/></marker>`).join('')}
+</defs>
+<rect x="0" y="0" width="${W}" height="${H}" fill="url(#bgGlow)"/>
+<g id="viewport">
+  <g id="edgesBase"></g>
+  <g id="edgesAct"></g>
+  <g id="nodes"></g>
+</g>`;
+const gView = svg.querySelector('#viewport');
+const gBase = svg.querySelector('#edgesBase');
+const gAct = svg.querySelector('#edgesAct');
+const gNodes = svg.querySelector('#nodes');
+const BAND_IDX = {}; Object.keys(BAND_COLOR).forEach((b,i)=>BAND_IDX[b]=i);
+
+/* ---------- layout ---------- */
+const CX=620, CY=436, RX=500, RY=328;
+const bandAnchors = {};
+BANDS.forEach((b,i)=>{
+  const ang = -Math.PI/2 + i*2*Math.PI/BANDS.length;
+  bandAnchors[b.name] = {x: CX + RX*Math.cos(ang), y: CY + RY*Math.sin(ang)};
+});
+const NODES = CHARS.map(c=>{
+  const a = bandAnchors[c.band]; const k = BANDS.find(b=>b.name===c.band).members.indexOf(c.id);
+  const ang = k*2*Math.PI/5 - Math.PI/2; const rad = 50;
+  return {id:c.id, band:c.band, x:a.x+rad*Math.cos(ang)+(Math.random()-.5)*14, y:a.y+rad*Math.sin(ang)+(Math.random()-.5)*14, vx:0, vy:0, r:0, fixed:false};
+});
+const NMAP = {}; NODES.forEach(n=>NMAP[n.id]=n);
+const LINKS = PAIRS.map(p=>({a:NMAP[p.a], b:NMAP[p.b], bi:p.bi, same:p.a && CMAP[p.a].band===CMAP[p.b].band}));
+function calcRadius(){ NODES.forEach(n=>{ const s=STATS[n.id]; n.r = 7.2 + Math.sqrt(s.partners)*2.7; }); }
+calcRadius();
+
+let alpha = 1, simTicks = 0, running = false;
+function reheat(a){ alpha = Math.max(alpha, a); if(!running){ running = true; requestAnimationFrame(stepSim); } }
+function stepSim(){
+  simTicks++;
+  const rep = 3900, spring = 0.0108, bandG = 0.0096, centerG = 0.0010;
+  // repulsion
+  for(let i=0;i<NODES.length;i++){
+    const n=NODES[i];
+    for(let j=i+1;j<NODES.length;j++){
+      const m=NODES[j];
+      let dx=m.x-n.x, dy=m.y-n.y; let d2=dx*dx+dy*dy; if(d2<64) d2=64;
+      const d=Math.sqrt(d2); const f=rep*alpha/d2;
+      const fx=dx/d*f, fy=dy/d*f;
+      if(!n.fixed){ n.vx-=fx; n.vy-=fy; }
+      if(!m.fixed){ m.vx+=fx; m.vy+=fy; }
+    }
+  }
+  // springs
+  for(const l of LINKS){
+    let dx=l.b.x-l.a.x, dy=l.b.y-l.a.y; const d=Math.sqrt(dx*dx+dy*dy)||1;
+    const ideal = l.same ? 108 : 240;
+    const f=(d-ideal)*spring*alpha;
+    const fx=dx/d*f, fy=dy/d*f;
+    if(!l.a.fixed){ l.a.vx+=fx; l.a.vy+=fy; }
+    if(!l.b.fixed){ l.b.vx-=fx; l.b.vy-=fy; }
+  }
+  // gravity
+  for(const n of NODES){
+    if(n.fixed) continue;
+    const a=bandAnchors[n.band];
+    n.vx += (a.x-n.x)*bandG*alpha*0.55;
+    n.vy += (a.y-n.y)*bandG*alpha*0.55;
+    n.vx += (CX-n.x)*centerG*alpha;
+    n.vy += (CY-n.y)*centerG*alpha;
+    n.vx*=0.86; n.vy*=0.86;
+    const sp=Math.sqrt(n.vx*n.vx+n.vy*n.vy); const max=14; if(sp>max){ n.vx*=max/sp; n.vy*=max/sp; }
+    n.x+=n.vx; n.y+=n.vy;
+    n.x=Math.max(54,Math.min(W-54,n.x)); n.y=Math.max(46,Math.min(H-46,n.y));
+  }
+  alpha *= 0.9945;
+  draw();
+  if(alpha>0.028 && simTicks<900){ requestAnimationFrame(stepSim); } else { running=false; }
+}
+
+/* ---------- build edge & node DOM ---------- */
+const baseEls = []; const biSet = new Set();
+PAIRS.forEach((p,i)=>{
+  const e = el('line', {class:'edge-base'+(p.bi?' bi':''), 'data-i':i});
+  gBase.appendChild(e); baseEls.push(e);
+});
+const actEls = [];
+PAIRS.forEach((p,pi)=>{
+  p.dirs.forEach((d,di)=>{
+    const from = d.from, to = d.to; const col = COLOR[from]; const bi = BAND_IDX[CMAP[from].band];
+    const path = el('path', {class:'edge-act'+(p.dirs.length===2?' bi':''), 'data-from':from, 'data-to':to, 'data-pi':pi, 'data-di':di, stroke:col, 'marker-end':`url(#arr-${bi})`});
+    gAct.appendChild(path);
+    actEls.push({path, from, to, pi, di, bi:p.dirs.length===2});
+  });
+});
+const nodeEls = {};
+NODES.forEach(n=>{
+  const c = CMAP[n.id]; const empty = STATS[n.id].partners===0;
+  const g = el('g', {class:'node'+(empty?' empty':''), 'data-id':n.id, transform:`translate(${n.x},${n.y})`});
+  const halo = el('circle', {class:'halo', r:16});
+  const core = el('circle', {class:'core', r:10, fill:COLOR[n.id]});
+  const t = el('text', {class:'nm', y:0}); t.textContent = n.id;
+  const t2 = el('text', {class:'alias', y:0}); t2.textContent = c.alias ? c.alias : '';
+  g.appendChild(halo); g.appendChild(core); g.appendChild(t); g.appendChild(t2);
+  gNodes.appendChild(g);
+  nodeEls[n.id] = {g, core, halo, t, t2, node:n};
+});
+
+/* ---------- state ---------- */
+const state = { selected:null, hover:null, bandFilter:null, onlyBi:false, showEmpty:true };
+
+/* ---------- rendering ---------- */
+function edgePathFor(n1, n2, curve, r1, r2){
+  let dx=n2.x-n1.x, dy=n2.y-n1.y; const d=Math.hypot(dx,dy)||1;
+  const ux=dx/d, uy=dy/d, px=-uy, py=ux;
+  const sx=n1.x+ux*r1, sy=n1.y+uy*r1, ex=n2.x-ux*(r2+6), ey=n2.y-uy*(r2+6);
+  if(Math.abs(curve)<0.01) return `M${sx.toFixed(1)},${sy.toFixed(1)} L${ex.toFixed(1)},${ey.toFixed(1)}`;
+  const mx=(sx+ex)/2+px*curve, my=(sy+ey)/2+py*curve;
+  return `M${sx.toFixed(1)},${sy.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}`;
+}
+function draw(){
+  // nodes
+  for(const n of NODES){
+    const o = nodeEls[n.id];
+    o.g.setAttribute('transform', `translate(${n.x.toFixed(1)},${n.y.toFixed(1)})`);
+    o.core.setAttribute('r', n.r.toFixed(1));
+    o.halo.setAttribute('r', (n.r+5.5).toFixed(1));
+    o.t.setAttribute('y', (n.r+17).toFixed(1));
+    if(CMAP[n.id].alias){ o.t.setAttribute('y', (n.r+16).toFixed(1)); o.t2.setAttribute('y', (n.r+29).toFixed(1)); }
+  }
+  // base edges
+  for(let i=0;i<PAIRS.length;i++){
+    const p=PAIRS[i]; const a=NMAP[p.a], b=NMAP[p.b];
+    const e=baseEls[i]; e.setAttribute('x1',a.x.toFixed(1)); e.setAttribute('y1',a.y.toFixed(1)); e.setAttribute('x2',b.x.toFixed(1)); e.setAttribute('y2',b.y.toFixed(1));
+  }
+  // active directed edges
+  for(const ae of actEls){
+    const a=NMAP[ae.from], b=NMAP[ae.to];
+    const curve = ae.bi ? (ae.di===0 ? 15 : -15) : 0;
+    ae.path.setAttribute('d', edgePathFor(a, b, curve, a.r, b.r));
+  }
+}
+function applyClasses(){
+  const focus = state.hover || state.selected;
+  const bf = state.bandFilter;
+  // which active edges show?
+  for(const ae of actEls){
+    let on=false;
+    if(focus){ on = (ae.from===focus || ae.to===focus); }
+    else if(state.onlyBi){ on = ae.bi; }
+    else if(bf){ const c1=CMAP[ae.from], c2=CMAP[ae.to]; on = (c1.band===bf || c2.band===bf); }
+    ae.path.classList.toggle('on', on && !(state.onlyBi && !ae.bi && focus));
+    ae.path.style.opacity = on ? (focus ? 0.96 : 0.8) : 0;
+  }
+  // base edges dim when we are showing overlays
+  const overlay = !!(focus || state.onlyBi || bf);
+  baseEls.forEach((e,i)=>{
+    const p=PAIRS[i];
+    let dim = overlay;
+    if(overlay && focus && (p.a===focus || p.b===focus)) dim=false;
+    if(overlay && !focus && state.onlyBi && p.bi) dim=false;
+    if(overlay && !focus && bf && (CMAP[p.a].band===bf || CMAP[p.b].band===bf)) dim=false;
+    e.classList.toggle('dim', dim);
+  });
+  // nodes
+  for(const n of NODES){
+    const o=nodeEls[n.id]; const st=STATS[n.id];
+    let dim=false;
+    const empty = st.partners===0;
+    if(empty && !state.showEmpty) dim=true;
+    if(bf){
+      const inBand = CMAP[n.id].band===bf;
+      const connectedToBand = DATA.pairs.some(p=>{ const a=p.a, b=p.b; if(CMAP[a].band===bf && n.id===b) return true; if(CMAP[b].band===bf && n.id===a) return true; return false; });
+      if(!inBand && !(focus===n.id)) dim = true;
+    }
+    if(state.onlyBi && !focus && st.bi===0) dim=true;
+    if(focus){
+      let rel = n.id===focus || st.partners>0 && DATA.pairs.some(p=>(p.a===focus && p.b===n.id)||(p.b===focus && p.a===n.id));
+      if(!rel) dim=true;
+    }
+    o.g.classList.toggle('dim', dim);
+    o.g.classList.toggle('sel', state.selected===n.id);
+    o.g.classList.toggle('hov', state.hover===n.id);
+    o.g.style.display = (empty && !state.showEmpty) ? 'none' : '';
+  }
+  // legend states
+  document.querySelectorAll('.legend .lg').forEach(l=>{ l.classList.toggle('off', !!(bf && l.dataset.band!==bf)); });
+}
+
+/* ---------- legend ---------- */
+document.getElementById('legend').innerHTML = BANDS.map(b=>`<div class="lg" data-band="${b.name}"><i style="background:${BAND_COLOR[b.name]}"></i>${b.name}</div>`).join('')
+  ;
+
+/* ---------- chips ---------- */
+const chipsEl = document.getElementById('bandChips');
+chipsEl.innerHTML = `<button class="chip on" data-band="">全部</button>` + BANDS.map(b=>`<button class="chip" data-band="${b.name}"><i class="dot" style="background:${BAND_COLOR[b.name]}"></i>${BAND_SHORT[b.name]}</button>`).join('');
+chipsEl.addEventListener('click', e=>{
+  const c = e.target.closest('.chip'); if(!c) return;
+  const b = c.dataset.band || null;
+  state.bandFilter = (state.bandFilter===b) ? null : b;
+  chipsEl.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on', (x.dataset.band||null)===state.bandFilter));
+  applyClasses();
+});
+
+/* ---------- panel ---------- */
+const panel = document.getElementById('panel');
+function esc(s){ return String(s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function msgHTML(r, showRecipient){
+  const col = COLOR[r.speaker];
+  const bandTag = BAND_SHORT[CMAP[r.speaker].band];
+  return `<div class="msg${r.self?' selfm':''}">
+    <div class="who"><i class="dot" style="background:${col}"></i>${esc(r.speaker)}${r.self?' <small>寿星本人</small>':''}${showRecipient?` <small>→ ${esc(r.recipient)}</small>`:''} <small>${bandTag}</small></div>
+    <div class="txt">${esc(r.content)}</div>
+    <div class="src"><a href="${r.url}" target="_blank" rel="noopener">▶ 来源视频 ${r.timestamp}</a><span>${r.in_collection?'合集内':(r.source_group==='青青叶摩卡'?'合集外补充':(r.year==='2025替代'?'2025替代':'小鹰天狼补充'))}</span></div>
+  </div>`;
+}
+function renderDefault(){
+  const withBi = CHARS.filter(c=>STATS[c.id].in>0 || STATS[c.id].out>0);
+  const topIn = [...withBi].sort((a,b)=>STATS[b.id].in-STATS[a.id].in || STATS[b.id].partners-STATS[a.id].partners).slice(0,8);
+  const topOut = [...withBi].sort((a,b)=>STATS[b.id].out-STATS[a.id].out || STATS[b.id].bi-STATS[a.id].bi).slice(0,5);
+  const maxIn = Math.max(...topIn.map(c=>STATS[c.id].in)), maxOut = Math.max(...topOut.map(c=>STATS[c.id].out));
+  panel.innerHTML = `
+    <div class="ptitle">OVERVIEW · 云图速览</div>
+    <p class="lead">全量生日语音（39 期：2026 国服 38 期 + 丸山彩 2025 替代 1 期）覆盖 ${nRecip} 位寿星：共收到 <b>${nGreet}</b> 条他人祝福（另有 ${nRows-nGreet} 条寿星本人语音），形成 <b>${PAIRS.length}</b> 组无向关系，其中 <b>${nBi}</b> 对是双向互祝。收到合计与送出合计均为 <b>${nGreet}</b> 条，完全平衡；${nChars} 位角色全部都有生日语音，也都作为祝福者出现过。</p>
+    <div class="sec">
+      <div class="sec-h"><h3>🎂 收到祝福最多</h3><span>按收到条数</span></div>
+      <div class="rank">${topIn.map((c,i)=>{const s=STATS[c.id];return `<div class="rank-item" data-id="${c.id}"><div class="no">${i+1}</div><i class="dot" style="background:${COLOR[c.id]}"></i><div class="nm">${c.name}${c.alias?`<small>${c.alias}</small>`:''}<div class="bar"><i style="width:${Math.round(s.in/maxIn*100)}%;background:${COLOR[c.id]}"></i></div></div><div class="val">${s.in} 条</div></div>`;}).join('')}</div>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><h3>💌 送出祝福最多</h3><span>按送出条数（含未收录其生日的角色）</span></div>
+      <div class="rank">${topOut.map((c,i)=>{const s=STATS[c.id];return `<div class="rank-item" data-id="${c.id}"><div class="no">${i+1}</div><i class="dot" style="background:${COLOR[c.id]}"></i><div class="nm">${c.name}${c.alias?`<small>${c.alias}</small>`:''}<div class="bar"><i style="width:${Math.round(s.out/maxOut*100)}%;background:${COLOR[c.id]}"></i></div></div><div class="val">${s.out} 条</div></div>`;}).join('')}</div>
+    </div>
+    <div class="sec">
+      <div class="sec-h"><h3>双向互祝 TOP 6</h3><span>彼此都在对方生日发言</span></div>
+      ${PAIRS.filter(p=>p.bi).map(p=>({p, score:(function(){const s=STATS[p.a].bi; return s;})()})).sort((x,y)=>STATS[y.p.a].bi-STATS[x.p.a].bi).slice(0,0).join('')}
+      ${topBiPairs().map(p=>`<div class="rank-item" data-id="${p.a}" data-id2="${p.b}"><i class="dot" style="background:${COLOR[p.a]}"></i><div class="nm">${p.a} <span style="color:var(--faint);font-weight:400">⇄</span> ${p.b}</div><div class="val">双向</div></div>`).join('')}
+    </div>`;
+}
+function topBiPairs(){
+  // choose pairs where both have high degree, deterministic ordering
+  return PAIRS.filter(p=>p.bi).sort((x,y)=>{
+    const sx=STATS[x.a].in+STATS[x.a].out+STATS[x.b].in+STATS[x.b].out;
+    const sy=STATS[y.a].in+STATS[y.a].out+STATS[y.b].in+STATS[y.b].out;
+    return sy-sx;
+  }).slice(0,6);
+}
+function renderDetail(id){
+  const c = CMAP[id], s = STATS[id];
+  const inc = DATA.rows.filter(r=>r.recipient===id && !r.self);
+  const selfs = DATA.rows.filter(r=>r.recipient===id && r.self);
+  const out = DATA.rows.filter(r=>r.speaker===id && !r.self);
+  // group outgoing by recipient preserving birthday order in data
+  const grp = new Map();
+  out.forEach(r=>{ if(!grp.has(r.recipient)) grp.set(r.recipient, []); grp.get(r.recipient).push(r); });
+  panel.innerHTML = `
+    <div class="phead">
+      <div>
+        <div class="pname">${c.name}${c.alias?`<span class="palias">${c.alias}</span>`:''}</div>
+        <div class="pband"><i class="dot" style="background:${COLOR[id]}"></i>${c.band} · 生日 ${c.birthday}</div>
+      </div>
+      <button class="pclose" id="pclose" title="返回速览">✕</button>
+    </div>
+    <div class="pstats">
+      <div class="pstat"><b>${s.in}</b><small>收到祝福</small></div>
+      <div class="pstat"><b>${s.out}</b><small>送出祝福</small></div>
+      <div class="pstat"><b>${s.bi}</b><small>双向对象</small></div>
+      <div class="pstat"><b>${s.partners}</b><small>关系对象</small></div>
+    </div>
+    ${DATA.rows.some(r=>r.recipient===id && r.year==='2025替代') ? `<div class="pnote">丸山彩生日为 12/27，快照日 2026-12-16 时 2026 年生日尚未到来；本页采用小鹰天狼 2025-12-27 发布的 2025 年替代语音，待 2026-12-27 后可替换为 2026 版。</div>`:''}
+    ${s.in===0 && !s.hasBirthdayVideo ? `<div class="pnote">尚未收录 ${c.name} 的生日全员祝福语音（其生日 ${c.birthday}）。${s.out===0?'已收录的 39 期视频中也没有其送出的祝福，因此暂无连线。':'但她在其他角色的生日视频中送出了祝福，见下方「送出的祝福」。'}</div>`:''}
+    ${s.in===0 && s.hasBirthdayVideo ? `<div class="pnote">已核验视频中 ${c.name} 的生日语音仅包含寿星本人发言，未收到其他角色祝福。</div>`:''}
+    <div class="sec">
+      <div class="sec-h"><h3>收到的生日祝福</h3><span>${inc.length} 条${selfs.length?' · 另有寿星本人语音 '+selfs.length+' 条':''}</span></div>
+      ${inc.length? inc.map(r=>msgHTML(r,false)).join('') : `<div class="empty-note">暂无其他角色在其生日时送出的祝福语音记录。</div>`}
+      ${selfs.map(r=>msgHTML(r,false)).join('')}
+    </div>
+    <div class="sec">
+      <div class="sec-h"><h3>送出的生日祝福</h3><span>${out.length} 条 · 共 ${grp.size} 位寿星</span></div>
+      ${out.length? [...grp.entries()].map(([rid, arr])=>`
+        <div class="msg" style="background:rgba(255,255,255,.028)">
+          <div class="who" style="margin-bottom:8px"><i class="dot" style="background:${COLOR[rid]}"></i>致 ${rid} <small>${CMAP[rid].birthday}</small><small>${BAND_SHORT[CMAP[rid].band]}</small></div>
+          ${arr.map(r=>`<div class="txt" style="margin-bottom:6px">${esc(r.content)}</div><div class="src" style="margin-top:0;margin-bottom:8px"><a href="${r.url}" target="_blank" rel="noopener">▶ 来源视频 ${r.timestamp}</a></div>`).join('')}
+        </div>`).join('') : `<div class="empty-note">已收录的 39 期视频中，没有 ${c.name} 送出的生日祝福记录。</div>`}
+    </div>`;
+  document.getElementById('pclose').onclick = ()=>{ state.selected=null; renderDefault(); applyClasses(); };
+}
+panel.addEventListener('click', e=>{
+  const item = e.target.closest('.rank-item'); if(!item) return;
+  const id = e.target.closest('[data-id2]') ? (e.target.closest('[data-id2]').dataset.id2 || item.dataset.id) : item.dataset.id;
+  if(item.dataset.id2 && e.target.closest('[data-id2]')){ select(item.dataset.id2); } else { select(item.dataset.id); }
+});
+
+/* ---------- interactions ---------- */
+let hoverId=null;
+function select(id){
+  state.selected = id;
+  renderDetail(id);
+  applyClasses();
+  if(state.selected) { const n=NMAP[id]; n.vx+=0; }
+}
+function setHover(id){
+  if(state.hover===id) return;
+  state.hover = id; applyClasses();
+  svg.style.cursor = id ? 'pointer' : 'grab';
+}
+gNodes.addEventListener('pointermove', e=>{ if(drag.active) return; const g=e.target.closest('.node'); setHover(g?g.dataset.id:null); });
+gNodes.addEventListener('pointerleave', ()=>setHover(null));
+
+/* zoom & pan */
+let view = {k:1, x:0, y:0};
+function applyView(){ gView.setAttribute('transform', `translate(${view.x.toFixed(1)},${view.y.toFixed(1)}) scale(${view.k.toFixed(4)})`); }
+svg.addEventListener('wheel', e=>{
+  e.preventDefault();
+  const pt = svgPoint(e); const k2 = Math.max(0.45, Math.min(3.2, view.k*(e.deltaY<0?1.12:0.89)));
+  const wx=(pt.x-view.x)/view.k, wy=(pt.y-view.y)/view.k;
+  view.k=k2; view.x=pt.x-wx*k2; view.y=pt.y-wy*k2; applyView();
+}, {passive:false});
+const drag = {active:false, node:null, panning:false, sx:0, sy:0, vx:0, vy:0, moved:false, mx0:0, my0:0};
+function svgPoint(e){ const p=svg.createSVGPoint(); p.x=e.clientX; p.y=e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
+svg.addEventListener('pointerdown', e=>{
+  if(e.button!==0) return;
+  const g=e.target.closest('.node');
+  drag.moved=false; drag.mx0=e.clientX; drag.my0=e.clientY; drag.clickId = g ? g.dataset.id : null;
+  if(g){
+    const n=NMAP[g.dataset.id]; drag.active=true; drag.node=n; n.fixed=true;
+    const pt=svgPoint(e); const wx=(pt.x-view.x)/view.k, wy=(pt.y-view.y)/view.k;
+    drag.sx=wx-n.x; drag.sy=wy-n.y;
+    svg.setPointerCapture(e.pointerId);
+  } else {
+    drag.panning=true; drag.sx=e.clientX; drag.sy=e.clientY; drag.vx=view.x; drag.vy=view.y; drag.downId=e.target.closest('.node')?g.dataset.id:null;
+    svg.setPointerCapture(e.pointerId); svg.classList.add('dragging');
+  }
+});
+svg.addEventListener('pointermove', e=>{
+  if(drag.active && drag.node){
+    if(Math.hypot(e.clientX-drag.mx0, e.clientY-drag.my0)>5) drag.moved=true;
+    const pt=svgPoint(e); const wx=(pt.x-view.x)/view.k, wy=(pt.y-view.y)/view.k;
+    drag.node.x=wx-drag.sx; drag.node.y=wy-drag.sy; drag.node.vx=0; drag.node.vy=0;
+    reheat(0.32);
+  } else if(drag.panning){
+    view.x = drag.vx + (e.clientX-drag.sx); view.y = drag.vy + (e.clientY-drag.sy); applyView();
+    if(Math.abs(e.clientX-drag.sx)+Math.abs(e.clientY-drag.sy)>4) drag.moved=true;
+  }
+});
+function endDrag(e){
+  if(drag.active && drag.node){
+    const n=drag.node; n.fixed=false; drag.active=false; drag.node=null;
+    try{ svg.releasePointerCapture(e.pointerId); }catch(_){}
+    reheat(0.25);
+  } else if(drag.panning){
+    drag.panning=false; svg.classList.remove('dragging');
+    try{ svg.releasePointerCapture(e.pointerId); }catch(_){}
+  }
+}
+svg.addEventListener('pointerup', endDrag);
+svg.addEventListener('pointercancel', endDrag);
+svg.addEventListener('click', e=>{
+  const g=e.target.closest('.node');
+  const id = g ? g.dataset.id : ((drag.clickId && !drag.moved) ? drag.clickId : null);
+  drag.clickId = null;
+  if(drag.moved){ drag.moved=false; return; }
+  if(id){ select(id); }
+  else { state.selected=null; renderDefault(); applyClasses(); }
+});
+svg.addEventListener('dblclick', e=>{ view={k:1,x:0,y:0}; applyView(); });
+
+/* search */
+const search = document.getElementById('search'), suggest = document.getElementById('suggest');
+function norm(s){ return s.toLowerCase().replace(/\s+/g,''); }
+function matchChars(q){
+  q=norm(q); if(!q) return [];
+  return CHARS.filter(c=>norm(c.name).includes(q) || (c.alias && norm(c.alias).includes(q)) || norm(c.band).includes(q)).slice(0,9);
+}
+search.addEventListener('input', ()=>{
+  const list=matchChars(search.value);
+  if(!list.length){ suggest.style.display='none'; return; }
+  suggest.innerHTML = list.map(c=>`<div data-id="${c.id}"><i class="dot" style="background:${COLOR[c.id]}"></i>${c.name}${c.alias?` <span style="color:#9aa6c8;font-size:11px">${c.alias}</span>`:''}<span style="margin-left:auto;color:#66718f;font-size:11px">${c.band}</span></div>`).join('');
+  suggest.style.display='block';
+});
+suggest.addEventListener('click', e=>{ const d=e.target.closest('[data-id]'); if(!d) return; search.value=''; suggest.style.display='none'; select(d.dataset.id); });
+search.addEventListener('keydown', e=>{ if(e.key==='Enter'){ const l=matchChars(search.value); if(l.length){ select(l[0].id); suggest.style.display='none'; search.value=''; } } if(e.key==='Escape') suggest.style.display='none'; });
+document.addEventListener('click', e=>{ if(!e.target.closest('.search')) suggest.style.display='none'; });
+
+/* switches */
+document.getElementById('onlyBi').addEventListener('change', e=>{ state.onlyBi=e.target.checked; if(state.onlyBi && state.bandFilter){ state.bandFilter=null; chipsEl.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on', x.dataset.band==='')); } applyClasses(); });
+document.getElementById('relayout').addEventListener('click', ()=>{
+  NODES.forEach(n=>{
+    const a=bandAnchors[n.band]; const k=BANDS.find(b=>b.name===n.band).members.indexOf(n.id); const ang=k*2*Math.PI/5-Math.PI/2;
+    const rad = 50; n.x=a.x+rad*Math.cos(ang)+(Math.random()-.5)*20; n.y=a.y+rad*Math.sin(ang)+(Math.random()-.5)*20; n.vx=0; n.vy=0; n.fixed=false;
+  });
+  alpha=1; simTicks=0; reheat(1);
+});
+
+/* tabs */
+document.getElementById('tabs').addEventListener('click', e=>{
+  const t=e.target.closest('.tab'); if(!t) return;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on', x===t));
+  document.querySelectorAll('.tabpane').forEach(p=>p.classList.toggle('on', p.id===t.dataset.t));
+});
+
+/* boot */
+renderDefault();
+draw(); applyClasses();
+reheat(1);
+// extra warm restart to settle labels
+setTimeout(()=>{ if(!running && alpha<0.05){ alpha=0.5; simTicks=0; reheat(0.5); } }, 1200);
+})();
+</script>
+</body>
+</html>

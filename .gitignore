@@ -1,0 +1,23 @@
+# local / tooling
+.DS_Store
+.venv/
+__pycache__/
+*.pyc
+.workbuddy/
+*.miora
+
+# raw media (large, copyrighted): videos, frames, OCR crops
+media/
+data/*
+!data/final.json
+!data/web_data.json
+
+# secrets
+cookies*.txt
+*.log
+
+# editor / built junk
+*.part
+
+# compiled OCR helper binary
+/vision_ocr
