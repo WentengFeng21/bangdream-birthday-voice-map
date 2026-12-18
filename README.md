@@ -4,6 +4,25 @@
 
 > 非官方粉丝整理 · 统计快照 2026-12-16 · 范围：8 支乐队 × 5 人 = 40 位角色
 
+<p align="center">
+  <a href="deliverables/%E5%88%86%E4%BA%AB%E5%9B%BE/00_%E5%B0%81%E9%9D%A2.png"><img src="deliverables/%E5%88%86%E4%BA%AB%E5%9B%BE/00_%E5%B0%81%E9%9D%A2.png" alt="封面：BanG Dream! 谁是生日祝福臭dd？！" width="560"></a>
+</p>
+
+## 分享海报
+
+> 5 张 2400×3000 竖版海报，点击图片查看原图。源文件在 [`deliverables/分享图/`](deliverables/分享图/)，由 `make_share.py` / `make_cover.py` 生成。
+
+<table>
+<tr>
+<td align="center" width="50%"><a href="deliverables/%E5%88%86%E4%BA%AB%E5%9B%BE/01_%E4%B8%87%E7%A3%81%E7%8E%8B%E6%A6%9C_vs_%E6%B5%B7%E7%8E%8B%E6%A6%9C.png"><img src="deliverables/%E5%88%86%E4%BA%AB%E5%9B%BE/01_%E4%B8%87%E7%A3%81%E7%8E%8B%E6%A6%9C_vs_%E6%B5%B7%E7%8E%8B%E6%A6%9C.png" alt="01 万磁王榜 vs 海王榜" width="460"></a><br><b>01 万磁王榜 vs 海王榜</b><br><sub>收到 / 送出祝福语音条数 TOP 12</sub></td>
+<td align="center" width="50%"><a href="deliverables/%E5%88%86%E4%BA%AB%E5%9B%BE/02_%E7%A4%BE%E4%BA%A4%E6%A6%9C_vs_%E5%86%85%E5%90%91%E6%A6%9C.png"><img src="deliverables/%E5%88%86%E4%BA%AB%E5%9B%BE/02_%E7%A4%BE%E4%BA%A4%E6%A6%9C_vs_%E5%86%85%E5%90%91%E6%A6%9C.png" alt="02 社交榜 vs 内向榜" width="460"></a><br><b>02 社交榜 vs 内向榜</b><br><sub>祝福关系覆盖的乐队数（8 点阵，含本团）</sub></td>
+</tr>
+<tr>
+<td align="center" width="50%"><a href="deliverables/%E5%88%86%E4%BA%AB%E5%9B%BE/03_%E4%B8%BB%E5%94%B1%E7%A4%BE%E4%BA%A4%E5%8A%9B_vs_%E4%B9%90%E9%98%9F%E5%B9%B3%E5%9D%87%E7%A4%BE%E4%BA%A4%E5%8A%9B.png"><img src="deliverables/%E5%88%86%E4%BA%AB%E5%9B%BE/03_%E4%B8%BB%E5%94%B1%E7%A4%BE%E4%BA%A4%E5%8A%9B_vs_%E4%B9%90%E9%98%9F%E5%B9%B3%E5%9D%87%E7%A4%BE%E4%BA%A4%E5%8A%9B.png" alt="03 主唱社交力 vs 乐队平均社交力" width="460"></a><br><b>03 主唱社交力 vs 乐队平均社交力</b><br><sub>跨团好友数口径：8 位主唱与 8 支乐队均值</sub></td>
+<td align="center" width="50%"><a href="deliverables/%E5%88%86%E4%BA%AB%E5%9B%BE/04_%E5%90%84%E5%9B%A2%E6%9C%80%E7%A4%BE%E7%89%9B_vs_%E6%9C%80%E5%86%85%E5%90%91.png"><img src="deliverables/%E5%88%86%E4%BA%AB%E5%9B%BE/04_%E5%90%84%E5%9B%A2%E6%9C%80%E7%A4%BE%E7%89%9B_vs_%E6%9C%80%E5%86%85%E5%90%91.png" alt="04 各团最社牛 vs 最内向" width="460"></a><br><b>04 各团最社牛 vs 最内向</b><br><sub>每支乐队内部跨团好友数的最高分与最低分</sub></td>
+</tr>
+</table>
+
 ## 数据速览
 
 | 指标 | 数值 |
